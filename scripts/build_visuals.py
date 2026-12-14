@@ -485,6 +485,33 @@ def thinking_cycle(layout):
     return f
 
 
+# ---------------------------------------------------------------- Experience: Microsoft 365 ecosystem
+def m365_ecosystem(layout):
+    if layout == "wide":
+        f = Fig(760, 340, layout)
+        f.box(24, 70, 196, 184, "Microsoft 365", ["Admin Center & policy", "Entra ID & Exchange", "tenant governance"], "accent", eyebrow="ADMINISTRATION", title_size=17)
+        f.box(256, 24, 244, 124, "SharePoint & Teams", ["document libraries", "consultant workspaces"], "neutral", eyebrow="COLLABORATION", title_size=17)
+        f.box(256, 174, 244, 124, "Defense & IT Ops", ["2FA & phishing defense", "time-critical IT support"], "warn", eyebrow="SECURITY & SUPPORT", title_size=17)
+        f.box(536, 70, 200, 184, "Microsoft Copilot", ["rollout supervision", "prompt templates", "staff training"], "ok", eyebrow="AI ENABLEMENT", title_size=17)
+        f.arrow([(220, 130), (238, 130), (238, 86), (252, 86)])
+        f.arrow([(220, 194), (238, 194), (238, 236), (252, 236)], "warn")
+        f.arrow([(500, 86), (518, 86), (518, 132), (532, 132)], "ok")
+        f.arrow([(500, 236), (518, 236), (518, 192), (532, 192)], "ok")
+        note(f, 24, 326, ["Conceptual scope of Microsoft 365 governance, security and Copilot adoption."])
+        return f
+    f = Fig(420, 540, layout)
+    f.box(24, 20, 372, 112, "Microsoft 365 Core", ["Admin Center, Entra ID & Exchange", "tenant governance & access policy"], "accent", eyebrow="ADMINISTRATION", title_size=18)
+    f.arrow([(114, 132), (114, 158)])
+    f.arrow([(306, 132), (306, 158)], "warn")
+    f.box(24, 162, 180, 150, ["SharePoint", "& Teams"], ["document libraries", "& workspaces"], "neutral", eyebrow="COLLABORATION", title_size=17)
+    f.box(216, 162, 180, 150, ["Defense &", "IT Support"], ["2FA & phishing", "urgent IT support"], "warn", eyebrow="SECURITY", title_size=17)
+    f.arrow([(114, 312), (114, 336), (186, 336), (186, 356)], "ok")
+    f.arrow([(306, 312), (306, 336), (234, 336), (234, 356)], "ok")
+    f.box(24, 360, 372, 114, "Microsoft Copilot", ["rollout supervision, prompt templates", "& hands-on staff training"], "ok", eyebrow="AI ENABLEMENT", title_size=18)
+    note(f, 24, 504, ["Conceptual scope of M365 governance,", "security and Copilot adoption."])
+    return f
+
+
 FIGURES = {
     "data-quality-flow": (dq_flow, ("wide", "narrow"), "Fictional CSV rows are checked and routed to accepted records or human review"),
     "data-quality-results": (dq_results, ("wide", "narrow", "card"), "60 fictional rows: 37 accepted, 23 held for review, by reason"),
@@ -495,6 +522,7 @@ FIGURES = {
     "b2b-lifecycle": (b2b_lifecycle, ("wide", "narrow"), "Each business fact has one owning module"),
     "b2b-quantities": (b2b_quantities, ("wide", "narrow", "card"), "Quoted, ordered and shipped units for one fictional order"),
     "thinking-cycle": (thinking_cycle, ("wide", "narrow"), "Six reusable reasoning operations"),
+    "m365-ecosystem": (m365_ecosystem, ("wide", "narrow"), "Conceptual overview of Microsoft 365 administration, security and Copilot rollout"),
     **MARKETING,
 }
 

@@ -349,18 +349,30 @@
     return `<h3 class="workstreams__title">${esc(e.workstreamsTitle)}</h3><ul class="workstreams">${items}</ul>`;
   }
 
+  function renderExperienceRole(content, role, e) {
+    const meta = [esc(role.organization), role.location ? esc(role.location) : "", esc(role.period)].filter(Boolean).join(" · ");
+    const visual = role.visual ? `<div class="experience-visual">${technicalFigure(role.visual)}</div>` : "";
+    return `<article class="experience-entry"${role.id ? ` id="role-${esc(role.id)}"` : ""}>
+      <p class="experience-role"><strong>${esc(role.role)}</strong> · ${meta}</p>
+      <p class="section__lede">${inline(role.summary)}</p>
+      ${renderWorkstreams(content, role, e)}
+      ${visual}
+    </article>`;
+  }
+
   function renderExperience(content) {
     const ex = content.owner.professionalExperience;
     if (!ex || ex === false) return "";
+    const roles = Array.isArray(ex) ? ex.filter(Boolean) : [ex];
+    if (!roles.length) return "";
     const e = content.site.experience || {};
+    const resume = resumeButton(content, e.resumeLabel || "Full résumé");
     return `<section class="section section--experience" id="experience" aria-labelledby="experience-title">
       <div class="wrap experience-compact">
         <p class="eyebrow">${esc(e.eyebrow || "Experience")}</p>
         <h2 id="experience-title">${esc(e.title || "Experience")}</h2>
-        <p class="experience-role"><strong>${esc(ex.role)}</strong> · ${esc(ex.organization)} · ${esc(ex.period)}</p>
-        <p class="section__lede">${inline(ex.summary)}</p>
-        ${renderWorkstreams(content, ex, e)}
-        <div class="actions">${resumeButton(content, e.resumeLabel || "Full résumé")}</div>
+        <div class="experience-roles">${roles.map((role) => renderExperienceRole(content, role, e)).join("")}</div>
+        ${resume ? `<div class="actions">${resume}</div>` : ""}
       </div>
     </section>`;
   }
