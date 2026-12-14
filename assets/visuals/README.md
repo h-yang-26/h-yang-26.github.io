@@ -45,6 +45,7 @@ Design rules applied by the generator:
 | inventory-model, inventory-scenarios | `inventory-shipping-optimization-lab/shiplab/model.py` (including the independent `check_plan`) and `results/example_results.json`: five 309-unit scenarios; shipped / short 309/0, 130/179, 112/197, 0/309, 0/309. Mass/volume feasibility only, no 3D packing. |
 | analytics-pipeline, analytics-funnel | `product-usage-analytics-demo/data/synthetic_events.csv`, `usage_analytics/validation.py`, `usage_analytics/metrics.py`: 5,766 raw rows = 5,735 valid + 10 collapsed + 8 quarantined + 13 rejected. Ordered funnel, all modules, Sep 1–28 2026 UTC: 1,357 / 844 / 619 sessions. |
 | b2b-lifecycle, b2b-quantities | `b2b-sales-systems-case-study/examples/fictional-order-scenario.json` and the ownership table in `docs/system-architecture.md`: 4 quoted, 2 ordered, 1 shipped, 1 still owed. The 2 unconverted quote units are not committed demand. |
+| ledger-architecture, ledger-outcomes | Invented 5-unit, 3-month fictional scenario defined in `content/site.json` (`evidence-ledger-demo`): Month 2 outcomes are 2 unchanged (hash skip), 1 clean advance, 1 vanished (marked absent) and 1 conflict held for review. Illustrates provenance-first separation conceptually without exposing any code, fixtures or schemas from the private Ledger repository. |
 
 Diagram layouts simplify presentation and do not claim to be a literal
 implementation architecture. To update a quantitative figure, rerun the reference

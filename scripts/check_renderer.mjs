@@ -114,7 +114,7 @@ for (const p of content.projects) {
   const nav = html.match(/<nav class="story-nav"[^>]*>[\s\S]*?<\/nav>/);
   assert.ok(nav, `${p.slug}: story navigation`);
   const targets = [...nav[0].matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
-  const expected = content.site.storyNav.items.filter(item => item.id !== "walkthrough" || p.story.walkthrough);
+  const expected = content.site.storyNav.items.filter(item => (item.id !== "walkthrough" || p.story.walkthrough) && (item.id !== "demo" || p.story.ledgerLab));
   assert.equal(targets.length, expected.length, `${p.slug}: one entry per section the page has`);
   for (const id of targets) assert.match(html, new RegExp(`<section id="${id}"`), `${p.slug}: #${id} exists`);
 }
@@ -276,11 +276,17 @@ async function enhanceHome(input = content) {
   }
   assert.ok(exp.indexOf("CT Cantina") < exp.indexOf("Heli America") && exp.indexOf("Heli America") < exp.indexOf("CFO Consulting"), "roles in reverse-chronological order");
   assert.ok(exp.indexOf("Supply planning") < exp.indexOf("Inventory decision support"), "supply planning leads");
-  content.projects.forEach((p, i) => {
+  content.projects.filter(p => !p.standalone).forEach((p, i) => {
     const card = home.match(new RegExp(`<article class="card card--work" aria-labelledby="card-${p.slug}">[\\s\\S]*?</article>`))[0];
     assert.match(card, new RegExp(`<span class="card__stage">Stage ${i + 1}</span> ${p.card.kicker}`), `${p.slug}: stage ${i + 1}`);
     assert.match(card, /<dl class="card__split">[\s\S]*The system[\s\S]*A person/, `${p.slug}: says who does what`);
   });
+  for (const p of content.projects.filter(p => p.standalone)) {
+    const card = home.match(new RegExp(`<article class="card card--work card--standalone" aria-labelledby="card-${p.slug}">[\\s\\S]*?</article>`))[0];
+    assert.ok(!card.includes("card__stage"), `${p.slug}: standalone card has no stage number`);
+    assert.match(card, /<span class="card__badge">/, `${p.slug}: standalone card shows private badge`);
+    assert.match(card, /<dl class="card__split">[\s\S]*The system[\s\S]*A person/, `${p.slug}: says who does what`);
+  }
   for (const p of content.projects) {
     const html = (await render("project", content, false, p.slug)).main.innerHTML;
     assert.match(html, new RegExp(`<div class="story-facts__decides"><dt>Who decides</dt><dd>${p.card.person.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</dd>`), `${p.slug}: who decides`);
@@ -290,4 +296,68 @@ async function enhanceHome(input = content) {
   const bareHome = (await render("home", bare)).main.innerHTML;
   assert.ok(!/start-here|class="workstream"|card__stage/.test(bareHome), "each addition can be switched off from the content file");
 }
-console.log("PASS: four routes, Applied Thinking tile cards, process page, homepage order, hero and story templates, résumé path (start here, multi-role experience, linked workstreams, pipeline stages, who decides), case-study navigation, interactive decision sheet, order walk-through, principle matrix, escaped copy, rejected active URL schemes and offline fallback.");
+// Evidence Ledger interactive simulator: static fallback + dry-run adopt/reject/commit/month-3 state machine.
+{
+  const ledger = content.projects.find(p => p.story.ledgerLab);
+  assert.ok(ledger, "evidence-ledger-demo exists with ledgerLab");
+  const staticHtml = (await render("project", content, false, ledger.slug)).main.innerHTML;
+  assert.match(staticHtml, /<section id="demo" class="llab" data-ledger-lab/);
+  assert.ok(staticHtml.indexOf('id="decisions"') < staticHtml.indexOf('id="demo"') && staticHtml.indexOf('id="demo"') < staticHtml.indexOf('id="result"'));
+  assert.ok(staticHtml.includes("GEN-103") && staticHtml.includes("Dry-run preview · Adopt") && staticHtml.includes("Dry-run preview · Reject"));
+  assert.ok(!staticHtml.includes("Source on GitHub"), "private ledger demo must not link to a public repo");
+  const hostileLedger = structuredClone(content);
+  hostileLedger.projects.find(p => p.story.ledgerLab).story.ledgerLab.conflict.incomingValue = '<img src=x onerror="alert(1)">';
+  assert.ok(!(await render("project", hostileLedger, false, ledger.slug)).main.innerHTML.includes("<img src=x"));
+
+  // Interactive browser state machine test (parse rendered buttons from root.innerHTML).
+  const rootEl = {
+    _html: "", buttons: {},
+    set innerHTML(v) {
+      this._html = v;
+      this.buttons = {};
+      const scan = (attr, key) => {
+        const list = [];
+        for (const m of v.matchAll(new RegExp(`${attr}="([^"]*)"`, "g"))) {
+          const b = { dataset: { [key]: m[1] }, addEventListener(t, f) { if (t === "click") this.click = f; } };
+          list.push(b);
+        }
+        this.buttons[`[${attr}]`] = list;
+      };
+      scan("data-llab-delivery", "llabDelivery");
+      scan("data-llab-preview", "llabPreview");
+      scan("data-llab-commit", "llabCommit");
+      scan("data-llab-reset", "llabReset");
+    },
+    get innerHTML() { return this._html; },
+    querySelectorAll(sel) { return this.buttons[sel] || []; }
+  };
+  const hostEl = { classList: { added: [], add(c) { this.added.push(c); } }, querySelector: sel => (sel === "[data-llab-root]" ? rootEl : null) };
+  const nodes = Object.fromEntries(["main", "site-header", "draft-banner", "site-footer"].map(id => [id, { innerHTML: "", dataset: { prerendered: "true" } }]));
+  const document = {
+    body: { dataset: { page: "project", root: "../..", project: ledger.slug } },
+    getElementById: id => nodes[id],
+    querySelector: sel => (sel === "[data-ledger-lab]" ? hostEl : null)
+  };
+  const context = vm.createContext({ document, location: { protocol: "https:", hash: "" }, fetch: async () => ({ ok: true, json: async () => content }) });
+  vm.runInContext(source, context, { timeout: 5000 });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(hostEl.classList.added, ["is-interactive"]);
+  assert.match(rootEl.innerHTML, /Conflict held/, "starts on Month 2 with open conflict");
+  // Preview Adopt -> Commit -> Advance to Month 3 -> Skipped (matches adopted)
+  rootEl.buttons["[data-llab-preview]"].find(b => b.dataset.llabPreview === "adopt").click();
+  assert.match(rootEl.innerHTML, /Dry-run preview · Adopt Cedar County/);
+  rootEl.buttons["[data-llab-commit]"][0].click();
+  assert.match(rootEl.innerHTML, /Ruling committed · ADOPT/);
+  assert.match(rootEl.innerHTML, /Adopted \(May\)/);
+  rootEl.buttons["[data-llab-delivery]"].find(b => b.dataset.llabDelivery === "2").click();
+  assert.match(rootEl.innerHTML, /Skipped \(matches adopted\)/);
+  // Reset -> Preview Reject -> Commit -> Month 3 -> Skipped (settled reject)
+  rootEl.buttons["[data-llab-reset]"][0].click();
+  assert.match(rootEl.innerHTML, /Conflict held/, "reset restores open conflict");
+  rootEl.buttons["[data-llab-preview]"].find(b => b.dataset.llabPreview === "reject").click();
+  rootEl.buttons["[data-llab-commit]"][0].click();
+  assert.match(rootEl.innerHTML, /Ruling committed · REJECT/);
+  rootEl.buttons["[data-llab-delivery]"].find(b => b.dataset.llabDelivery === "2").click();
+  assert.match(rootEl.innerHTML, /Skipped \(settled reject\)/);
+}
+console.log("PASS: four routes, Applied Thinking tile cards, process page, homepage order, hero and story templates, résumé path (start here, multi-role experience, linked workstreams, pipeline stages, standalone demo, who decides), case-study navigation, interactive decision sheet, order walk-through, Evidence Ledger simulator, principle matrix, escaped copy, rejected active URL schemes and offline fallback.");

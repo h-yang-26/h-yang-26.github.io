@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" width="440" height="260" role="img" aria-labelledby="t">
+<title id="t">Month 2 incremental delivery outcomes across five fictional units</title>
+<defs>
+</defs>
+<rect width="440" height="260" fill="#FFFFFF"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<rect x="24" y="24" width="156.8" height="52" rx="3" fill="#146C67"/>
+<text x="102.4" y="57" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<rect x="180.8" y="24" width="78.4" height="52" rx="3" fill="#1C5785"/>
+<text x="220" y="57" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<rect x="259.2" y="24" width="78.4" height="52" rx="3" fill="#4F5660"/>
+<text x="298.4" y="57" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<rect x="337.6" y="24" width="78.4" height="52" rx="3" fill="#8A5A0C"/>
+<text x="376.8" y="57" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="24" y="112" font-size="17" fill="#4F5660" font-weight="700">Month 2 delivery (5 fictional units)</text>
+<rect x="24" y="136" width="14" height="14" rx="3" fill="#146C67"/>
+<text x="46" y="149" font-size="17" fill="#1A1D21">Unchanged (hash skip): 2</text>
+<rect x="24" y="166" width="14" height="14" rx="3" fill="#1C5785"/>
+<text x="46" y="179" font-size="17" fill="#1A1D21">Clean progression: 1</text>
+<rect x="24" y="196" width="14" height="14" rx="3" fill="#4F5660"/>
+<text x="46" y="209" font-size="17" fill="#1A1D21">Vanished from feed: 1</text>
+<rect x="24" y="226" width="14" height="14" rx="3" fill="#8A5A0C"/>
+<text x="46" y="239" font-size="17" fill="#1A1D21">Sensitive conflict: 1</text>
+</g></svg>

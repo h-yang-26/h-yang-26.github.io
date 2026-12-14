@@ -190,6 +190,30 @@ def walkthrough_problems(content):
     return out
 
 
+def ledger_lab_problems(content):
+    """The Evidence Ledger simulator's units, delivery counts and conflict options must be self-consistent."""
+    out = []
+    for project in content["projects"]:
+        lab = (project.get("story") or {}).get("ledgerLab")
+        if not lab:
+            continue
+        units = lab.get("units") or []
+        unit_ids = [u.get("id") for u in units]
+        if len(units) < 3 or len(set(unit_ids)) != len(unit_ids):
+            out.append(f"{project['slug']}: ledgerLab needs at least 3 unique units")
+        conflict = lab.get("conflict") or {}
+        if conflict.get("unitId") not in unit_ids:
+            out.append(f"{project['slug']}: ledgerLab conflict unitId is not in units")
+        if set((conflict.get("options") or {}).keys()) != {"adopt", "reject"}:
+            out.append(f"{project['slug']}: ledgerLab conflict needs adopt and reject options")
+        for d in lab.get("deliveries") or []:
+            c = d.get("counts") or {}
+            tracked = sum(c.get(k, 0) for k in ("new", "skipped", "advanced", "absent", "held"))
+            if d.get("id") in ("apr", "may") and tracked != len(units):
+                out.append(f"{project['slug']} delivery {d.get('id')}: outcome counts sum to {tracked}, expected {len(units)}")
+    return out
+
+
 def main():
     release = "--release" in sys.argv[1:]
     problems = []
@@ -266,8 +290,8 @@ def main():
         if len(a.get("connections", [])) != 5 or len(a.get("workflow", {}).get("steps", [])) != 6:
             problems.append("expected five connections and six workflow steps")
         bridges = a.get("caseStudyBridges", [])
-        if len(bridges) != 4 or set(b["slug"] for b in bridges) != set(slugs):
-            problems.append("case-study bridges must use all four canonical project slugs exactly once")
+        if len(bridges) != len(slugs) or set(b["slug"] for b in bridges) != set(slugs):
+            problems.append("case-study bridges must use every canonical project slug exactly once")
         for item in bridges + a.get("connections", []):
             if not set(item.get("principleIds", [])) <= set(principle_ids):
                 problems.append("unknown principle in a bridge or connection")
@@ -364,11 +388,12 @@ def main():
         problems.append("site.disclosure is required once the new hero is used")
     problems += decision_lab_problems(content)
     problems += walkthrough_problems(content)
+    problems += ledger_lab_problems(content)
     # "On this page" row: every entry must point at a section the case-study pages render.
     nav_ids = [item["id"] for item in (content["site"].get("storyNav") or {}).get("items", [])]
     for page, parser in parsed.items():
         if parser.body.get("data-page") == "project" and nav_ids:
-            missing = [i for i in nav_ids if i not in parser.ids and i not in ("academic-connections", "walkthrough")]
+            missing = [i for i in nav_ids if i not in parser.ids and i not in ("academic-connections", "walkthrough", "demo")]
             if missing:
                 problems.append(f"{page.relative_to(ROOT).as_posix()}: story navigation points at missing sections {missing}")
     for project in content["projects"]:

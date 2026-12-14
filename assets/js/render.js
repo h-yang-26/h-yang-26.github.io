@@ -253,24 +253,29 @@
     return `<div class="visual-gallery">${list.map(technicalFigure).join("")}</div>`;
   }
 
-  // A card is one stage of the planning pipeline: its number comes from the
-  // project order; "system" and "person" say who does what at that stage.
+  // A card is one stage of the planning pipeline (numbered by order) or a standalone
+  // case study; "system" and "person" say who does what at that stage.
   function renderCard(project, index, work) {
     const c = project.card;
-    const stage = work && work.stageLabel ? `<span class="card__stage">${esc(fill(work.stageLabel, { n: index + 1 }))}</span> ` : "";
+    const badge = project.standalone
+      ? (work && work.privateBadge ? `<span class="card__badge">${esc(work.privateBadge)}</span> ` : "")
+      : (work && work.stageLabel ? `<span class="card__stage">${esc(fill(work.stageLabel, { n: index + 1 }))}</span> ` : "");
     const split = c.system && c.person && work && work.systemLabel
       ? `<dl class="card__split"><div><dt>${esc(work.systemLabel)}</dt><dd>${inline(c.system)}</dd></div><div class="card__split-person"><dt>${esc(work.personLabel)}</dt><dd>${inline(c.person)}</dd></div></dl>`
       : "";
+    const ctaLabel = project.story && project.story.ledgerLab ? "Try the interactive demo" : "Read the case study";
     return `<li>
-      <article class="card card--work" aria-labelledby="card-${esc(project.slug)}">
+      <article class="card card--work${project.standalone ? " card--standalone" : ""}" aria-labelledby="card-${esc(project.slug)}">
         <div class="card__visual">${picture((project.visuals || []).find(v => v.src === project.thumbnail) || {src: project.thumbnail}, "", "card")}</div>
-        <p class="card__kicker">${stage}${esc(c.kicker)}</p>
-        <h3 id="card-${esc(project.slug)}">${esc(c.title || project.title)}</h3>
-        <p class="card__outcome">${inline(c.outcome)}</p>
-        ${split}
-        <div class="actions">
-          <a class="btn btn--primary" href="${home}projects/${esc(project.slug)}/">Read the case study<span class="visually-hidden">: ${esc(project.title)}</span></a>
-          ${repoLinks(project, false)}
+        <div class="card__body">
+          <p class="card__kicker">${badge}${esc(c.kicker)}</p>
+          <h3 id="card-${esc(project.slug)}">${esc(c.title || project.title)}</h3>
+          <p class="card__outcome">${inline(c.outcome)}</p>
+          ${split}
+          <div class="actions">
+            <a class="btn btn--primary" href="${home}projects/${esc(project.slug)}/">${ctaLabel}<span class="visually-hidden">: ${esc(project.title)}</span></a>
+            ${repoLinks(project, false)}
+          </div>
         </div>
       </article>
     </li>`;
@@ -443,6 +448,15 @@
     const about = content.site.about;
     // An owner-written bio, once set, replaces the site's About paragraphs.
     const aboutText = bio || (about ? paras(about.paragraphs) : "");
+    const pipeline = content.projects.filter((p) => !p.standalone);
+    const standalone = content.projects.filter((p) => p.standalone);
+    const standaloneHtml = standalone.length ? `
+        <div class="work-standalone">
+          ${w.standaloneEyebrow ? `<p class="eyebrow">${esc(w.standaloneEyebrow)}</p>` : ""}
+          ${w.standaloneTitle ? `<h3>${esc(w.standaloneTitle)}</h3>` : ""}
+          ${w.standaloneLede ? `<p class="section__lede">${inline(w.standaloneLede)}</p>` : ""}
+          <ul class="cards cards--standalone">${standalone.map((p, i) => renderCard(p, i, w)).join("")}</ul>
+        </div>` : "";
     return `
     ${hero}
 
@@ -453,7 +467,8 @@
         <p class="eyebrow">${esc(w.eyebrow)}</p>
         <h2 id="projects-title">${esc(w.title)}</h2>
         <p class="section__lede">${inline(w.lede)}</p>
-        <ul class="cards">${content.projects.map((p, i) => renderCard(p, i, w)).join("")}</ul>
+        <ul class="cards">${pipeline.map((p, i) => renderCard(p, i, w)).join("")}</ul>
+        ${standaloneHtml}
       </div>
     </section>
 
@@ -642,6 +657,31 @@
         </section>`;
   }
 
+  // Evidence Ledger interactive simulator: static summary for no-script readers;
+  // enhanceLedgerLab() upgrades [data-llab-root] into a live 3-month conflict-review console.
+  function renderLedgerLab(lab) {
+    const L = lab.labels, c = lab.conflict;
+    const deliveries = lab.deliveries.map((d) => `<li><strong>${esc(d.label)}</strong> (<code>${esc(d.code)}</code>, ${count(d.rowsRead)} rows read): ${inline(d.summary)}</li>`).join("");
+    const rows = lab.units.map((u) => `<tr><td><code>${esc(u.id)}</code></td><td>${esc(u.name)}</td><td>${count(u.mw)} MW</td><td>${esc(u.county)}</td><td>${esc(u.stage)}</td></tr>`).join("");
+    const options = ["adopt", "reject"].map((key) => {
+      const opt = c.options[key];
+      return `<div class="llab__option"><h4>${esc(opt.title)}</h4><p>${inline(opt.stateChange)}</p><p>${inline(opt.rawNote)}</p><p>${inline(opt.juneEffect)}</p></div>`;
+    }).join("");
+    return `<section id="demo" class="llab" data-ledger-lab aria-labelledby="demo-title">
+          <h2 id="demo-title">${esc(lab.title)}</h2>
+          <p>${inline(lab.lede)}</p>
+          <div class="llab__body" data-llab-root>
+            <ol class="llab__static-deliveries">${deliveries}</ol>
+            <h3>${esc(L.entitiesTitle)}</h3>
+            <div class="llab__table-wrap"><table class="llab__table"><thead><tr><th scope="col">${esc(L.colId)}</th><th scope="col">${esc(L.colName)}</th><th scope="col">${esc(L.colMw)}</th><th scope="col">${esc(L.colCounty)}</th><th scope="col">${esc(L.colStage)}</th></tr></thead><tbody>${rows}</tbody></table></div>
+            <h3>${esc(L.reviewTitle)}</h3>
+            <p><strong>${esc(c.unitId)} · ${esc(c.field)}:</strong> ${esc(L.currentLabel)} <code>${esc(c.currentValue)}</code> (${esc(c.currentCitation)}) vs. ${esc(L.incomingLabel)} <code>${esc(c.incomingValue)}</code> (${esc(c.incomingCitation)}).</p>
+            <div class="llab__static-options">${options}</div>
+          </div>
+          <p class="note">${inline(lab.source)}</p>
+        </section>`;
+  }
+
   // "On this page" row for the long case-study pages: plain anchors, so it works
   // without JavaScript; enhanceStoryNav() adds the current-section marker.
   function renderStoryNav(content, present) {
@@ -677,6 +717,10 @@
         </li>`;
     }).join("");
     const backlinks = renderAcademicBacklinks(content, p.slug);
+    const headerActions = [
+      st.ledgerLab ? `<a class="btn btn--primary" href="#demo">Jump to interactive demo</a>` : "",
+      repoLinks(p, false)
+    ].filter(Boolean).join("");
 
     return `
     <div class="wrap story">
@@ -692,9 +736,9 @@
         <h1>${inline(st.headline)}</h1>
         <p class="story-head__lede">${inline(st.lede)}</p>
         <dl class="story-facts">${st.facts.map(f => `<div><dt>${esc(f.label)}</dt><dd>${inline(f.value)}</dd></div>`).join("")}${p.card.person && content.site.work.decidesLabel ? `<div class="story-facts__decides"><dt>${esc(content.site.work.decidesLabel)}</dt><dd>${inline(p.card.person)}</dd></div>` : ""}</dl>
-        <div class="actions">${repoLinks(p, false)}</div>
+        ${headerActions ? `<div class="actions">${headerActions}</div>` : ""}
       </header>
-      ${renderStoryNav(content, new Set(["situation", "decisions", "result", "next", "technical", "role", ...(st.walkthrough ? ["walkthrough"] : []), ...(backlinks ? ["academic-connections"] : [])]))}
+      ${renderStoryNav(content, new Set(["situation", "decisions", "result", "next", "technical", "role", ...(st.walkthrough ? ["walkthrough"] : []), ...(st.ledgerLab ? ["demo"] : []), ...(backlinks ? ["academic-connections"] : [])]))}
       ${showcase(st.banner)}
       <article class="story-body">
         <section id="situation" aria-labelledby="situation-title">
@@ -707,6 +751,7 @@
           <ol class="decisions">${decisions}</ol>
         </section>
         ${st.walkthrough ? renderWalkthrough(st.walkthrough) : ""}
+        ${st.ledgerLab ? renderLedgerLab(st.ledgerLab) : ""}
         <section id="result" aria-labelledby="result-title">
           <h2 id="result-title">The result</h2>
           ${paras(st.result.text)}
@@ -882,6 +927,163 @@
     show(0);
   }
 
+  // Evidence Ledger: interactive 3-month delivery & dry-run conflict review simulator.
+  function enhanceLedgerLab(content) {
+    if (typeof document.querySelector !== "function") return;
+    const host = document.querySelector("[data-ledger-lab]");
+    const root = host && host.querySelector("[data-llab-root]");
+    const project = (content.projects || []).find((p) => p.slug === body.dataset.project);
+    const lab = project && project.story && project.story.ledgerLab;
+    if (!root || !lab || !Array.isArray(lab.units) || !Array.isArray(lab.deliveries) || !lab.conflict) return;
+    const L = lab.labels, c = lab.conflict;
+    const state = { delivery: 1, preview: null, committed: null };
+
+    function unitView(u, idx) {
+      let county = u.county, stage = u.stage, outcome = "New", tone = "accent", changed = false;
+      if (idx === 0) {
+        return { county, stage, outcome, tone, changed };
+      }
+      if (u.id === "GEN-102") {
+        stage = "Under Construction";
+        outcome = idx === 1 ? "Advanced" : "Skipped (hash match)";
+        tone = idx === 1 ? "accent" : "ok";
+        changed = idx === 1;
+      } else if (u.id === "GEN-104") {
+        stage = "Absent";
+        outcome = idx === 1 ? "Absent (was Planned)" : "Absent (history kept)";
+        tone = "muted";
+        changed = idx === 1;
+      } else if (u.id === c.unitId) {
+        if (idx === 1) {
+          if (state.committed === "adopt") { county = c.incomingValue; outcome = "Adopted (May)"; tone = "ok"; changed = true; }
+          else if (state.committed === "reject") { outcome = "Rejected claim"; tone = "muted"; }
+          else { outcome = "Conflict held"; tone = "warn"; changed = true; }
+        } else {
+          if (state.committed === "adopt") { county = c.incomingValue; outcome = "Skipped (matches adopted)"; tone = "ok"; }
+          else if (state.committed === "reject") { outcome = "Skipped (settled reject)"; tone = "ok"; }
+          else { outcome = "Blocked · conflict open"; tone = "warn"; changed = true; }
+        }
+      } else {
+        outcome = "Skipped (hash match)";
+        tone = "ok";
+      }
+      return { county, stage, outcome, tone, changed };
+    }
+
+    function render() {
+      const idx = state.delivery;
+      const d = lab.deliveries[idx];
+      const tabs = lab.deliveries.map((item, i) =>
+        `<button type="button" class="btn llab__tab${i === idx ? " is-active" : ""}" data-llab-delivery="${i}" aria-pressed="${i === idx ? "true" : "false"}">${esc(item.label)}</button>`
+      ).join("");
+      const pills = idx === 0
+        ? [["accent", `${count(d.rowsRead)} rows read`], ["accent", `${count(d.counts.new)} new`], ["ok", "0 conflicts"]]
+        : idx === 1
+          ? [["ok", "2 skipped (hash)"], ["accent", "1 advanced"], ["muted", "1 absent"], [state.committed ? "ok" : "warn", state.committed ? "0 open · 1 ruled" : "1 conflict held"]]
+          : [["ok", state.committed ? "4 skipped (hash / settled)" : "3 skipped (hash)"], ["muted", "1 absent"], [state.committed ? "ok" : "warn", state.committed ? "0 conflicts" : "1 unresolved warning"]];
+      const pillHtml = pills.map(([tone, text]) => `<li class="llab__pill llab__pill--${tone}">${esc(text)}</li>`).join("");
+
+      const rows = lab.units.map((u) => {
+        const v = unitView(u, idx);
+        return `<tr class="${v.changed ? "is-highlight" : ""}">
+          <td><code>${esc(u.id)}</code></td>
+          <td>${esc(u.name)}</td>
+          <td>${count(u.mw)} MW</td>
+          <td>${esc(v.county)}</td>
+          <td>${esc(v.stage)}</td>
+          <td><span class="llab__status llab__status--${v.tone}">${esc(v.outcome)}</span></td>
+        </tr>`;
+      }).join("");
+
+      let reviewHtml = "";
+      if (idx === 0) {
+        reviewHtml = `<p class="llab__hint">No open conflicts in Month 1. <button type="button" class="btn btn--primary" data-llab-delivery="1">Load Month 2 · May →</button></p>`;
+      } else if (state.committed) {
+        const opt = c.options[state.committed];
+        reviewHtml = `<div class="llab__committed">
+          <p class="llab__committed-tag">${esc(L.resolvedLabel)} · ${esc(state.committed.toUpperCase())}</p>
+          <p>${inline(opt.stateChange)}</p>
+          <p>${inline(opt.juneEffect)}</p>
+          <div class="actions">
+            ${idx < 2 ? `<button type="button" class="btn btn--primary" data-llab-delivery="2">Advance to Month 3 · June →</button>` : ""}
+            <button type="button" class="btn" data-llab-reset="1">${esc(L.reset)}</button>
+          </div>
+        </div>`;
+      } else {
+        const opt = state.preview ? c.options[state.preview] : null;
+        const previewBox = opt
+          ? `<div class="llab__preview llab__preview--${esc(state.preview)}">
+              <p class="llab__preview-title">${esc(opt.title)}</p>
+              <ul>
+                <li><strong>Verified state:</strong> ${inline(opt.stateChange)}</li>
+                <li><strong>Raw observations:</strong> ${inline(opt.rawNote)}</li>
+                <li><strong>Next month (June):</strong> ${inline(opt.juneEffect)}</li>
+              </ul>
+              <div class="actions">
+                <button type="button" class="btn btn--primary" data-llab-commit="1">${esc(L.commit)}</button>
+                <button type="button" class="btn" data-llab-reset="1">${esc(L.reset)}</button>
+              </div>
+            </div>`
+          : `<p class="llab__hint">${esc(L.pendingNote)}</p>`;
+        const juneWarn = idx === 2 ? `<p class="llab__warn">Month 3 repeated <code>${esc(c.incomingValue)}</code> for <code>${esc(c.unitId)}</code> while the Month 2 conflict is still open. Dry-run and commit a ruling below to settle it.</p>` : "";
+        reviewHtml = `${juneWarn}
+          <div class="llab__compare">
+            <div class="llab__claim">
+              <p class="llab__claim-label">${esc(L.currentLabel)}</p>
+              <p class="llab__claim-val">${esc(c.currentValue)}</p>
+              <p class="llab__claim-cite"><code>${esc(c.currentCitation)}</code></p>
+            </div>
+            <div class="llab__claim llab__claim--incoming">
+              <p class="llab__claim-label">${esc(L.incomingLabel)}</p>
+              <p class="llab__claim-val">${esc(c.incomingValue)}</p>
+              <p class="llab__claim-cite"><code>${esc(idx === 2 ? c.juneCitation : c.incomingCitation)}</code></p>
+            </div>
+          </div>
+          <div class="actions llab__dryrun-actions">
+            <button type="button" class="btn${state.preview === "adopt" ? " is-selected" : ""}" data-llab-preview="adopt" aria-pressed="${state.preview === "adopt" ? "true" : "false"}">${esc(L.dryRunAdopt)}</button>
+            <button type="button" class="btn${state.preview === "reject" ? " is-selected" : ""}" data-llab-preview="reject" aria-pressed="${state.preview === "reject" ? "true" : "false"}">${esc(L.dryRunReject)}</button>
+          </div>
+          ${previewBox}`;
+      }
+
+      const audit = [
+        `Layer 1 · APR-2026: 5 raw observations stored (GEN-103 recorded as ${c.currentValue}, hash 8f2a0c).`
+      ];
+      if (idx >= 1) audit.push(`Layer 1 · MAY-2026: 4 raw observations stored (GEN-103 claimed ${c.incomingValue}, hash c91e74; GEN-104 absent).`);
+      if (idx >= 1 && state.committed) audit.push(`Layer 3 · ${c.options[state.committed].auditLine}`);
+      if (idx >= 2) {
+        const junMsg = state.committed === "adopt"
+          ? `Layer 2 · JUN-2026: GEN-103 repeated ${c.incomingValue} (hash c91e74) → matched adopted state, skipped.`
+          : state.committed === "reject"
+            ? `Layer 2 · JUN-2026: GEN-103 repeated ${c.incomingValue} (hash c91e74) → matched settled reject, not re-queued.`
+            : `Layer 3 · JUN-2026: GEN-103 repeated ${c.incomingValue} (hash c91e74) → conflict remains open.`;
+        audit.push(junMsg);
+      }
+
+      root.innerHTML = `<div class="llab__bar" role="group" aria-label="${esc(L.deliveriesLabel)}">${tabs}</div>
+        <div class="llab__summary"><p><strong>${esc(d.label)}</strong> (<code>${esc(d.code)}</code>): ${inline(d.summary)}</p><ul class="llab__pills">${pillHtml}</ul></div>
+        <div class="llab__panel">
+          <h3>${esc(L.entitiesTitle)}</h3>
+          <div class="llab__table-wrap"><table class="llab__table"><thead><tr><th scope="col">${esc(L.colId)}</th><th scope="col">${esc(L.colName)}</th><th scope="col">${esc(L.colMw)}</th><th scope="col">${esc(L.colCounty)}</th><th scope="col">${esc(L.colStage)}</th><th scope="col">${esc(L.colOutcome)}</th></tr></thead><tbody>${rows}</tbody></table></div>
+        </div>
+        <div class="llab__panel llab__panel--review">
+          <h3>${esc(L.reviewTitle)}${idx >= 1 ? ` · <code>${esc(c.unitId)}</code> (${esc(c.field)})` : ""}</h3>
+          ${reviewHtml}
+        </div>
+        <div class="llab__panel llab__panel--audit">
+          <h3>${esc(L.auditTitle)}</h3>
+          <ol class="llab__audit">${audit.map((line) => `<li>${esc(line)}</li>`).join("")}</ol>
+        </div>`;
+      root.querySelectorAll("[data-llab-delivery]").forEach((btn) => btn.addEventListener("click", () => { state.delivery = num(btn.dataset.llabDelivery); render(); }));
+      root.querySelectorAll("[data-llab-preview]").forEach((btn) => btn.addEventListener("click", () => { state.preview = btn.dataset.llabPreview; render(); }));
+      root.querySelectorAll("[data-llab-commit]").forEach((btn) => btn.addEventListener("click", () => { if (state.preview) { state.committed = state.preview; render(); } }));
+      root.querySelectorAll("[data-llab-reset]").forEach((btn) => btn.addEventListener("click", () => { state.delivery = 1; state.preview = null; state.committed = null; render(); }));
+    }
+
+    host.classList.add("is-interactive");
+    render();
+  }
+
   // Case studies: mark the section being read in the "On this page" row.
   function enhanceStoryNav() {
     if (typeof document.querySelector !== "function") return;
@@ -949,6 +1151,7 @@
     document.getElementById("site-footer").innerHTML = renderFooter(content);
     enhanceDecisionLab(content);
     enhanceWalkthrough(content);
+    enhanceLedgerLab(content);
     enhanceStoryNav();
 
     // Content arrives after load, so jump to a #fragment once it exists.
