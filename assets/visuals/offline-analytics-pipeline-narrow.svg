@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 578" width="420" height="578" role="img" aria-labelledby="t">
+<title id="t">Conceptual overview of offline local-AI POS analytics and forecasting workflow</title>
+<defs>
+<marker id="m-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7D8691"/></marker>
+<marker id="m-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#146C67"/></marker>
+<marker id="m-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A5A0C"/></marker>
+</defs>
+<rect width="420" height="578" fill="#FFFFFF"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<rect x="24" y="20" width="372" height="102" rx="10" fill="#F4F6F8" stroke="#7D8691" stroke-width="1.5"/>
+<text x="38" y="47.6" font-size="16" fill="#4F5660" font-weight="700" data-box="24,20,372,102">INPUTS</text>
+<text x="38" y="69.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="24,20,372,102">Multi-source data</text>
+<text x="38" y="91.6" font-size="16" fill="#4F5660" data-box="24,20,372,102">POS sales, weather &amp; customer reviews</text>
+<path d="M210 122 L210 144" fill="none" stroke="#7D8691" stroke-width="2" marker-end="url(#m-line)"/>
+<rect x="24" y="148" width="372" height="102" rx="10" fill="#EAF1F7" stroke="#1C5785" stroke-width="1.5"/>
+<text x="38" y="175.6" font-size="16" fill="#1C5785" font-weight="700" data-box="24,148,372,102">PROCESSING</text>
+<text x="38" y="197.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="24,148,372,102">Analytics &amp; forensics</text>
+<text x="38" y="219.6" font-size="16" fill="#4F5660" data-box="24,148,372,102">normalization, revenue &amp; trend analysis</text>
+<path d="M210 250 L210 272" fill="none" stroke="#8A5A0C" stroke-width="2" marker-end="url(#m-warn)"/>
+<rect x="24" y="276" width="372" height="102" rx="10" fill="#FBF1DE" stroke="#8A5A0C" stroke-width="1.5"/>
+<text x="38" y="303.6" font-size="16" fill="#8A5A0C" font-weight="700" data-box="24,276,372,102">OFFLINE AI</text>
+<text x="38" y="325.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="24,276,372,102">Sandboxed local LLM</text>
+<text x="38" y="347.6" font-size="16" fill="#4F5660" data-box="24,276,372,102">offline data security &amp; forecast models</text>
+<path d="M210 378 L210 400" fill="none" stroke="#146C67" stroke-width="2" marker-end="url(#m-ok)"/>
+<rect x="24" y="404" width="372" height="102" rx="10" fill="#E3F2F0" stroke="#146C67" stroke-width="1.5"/>
+<text x="38" y="431.6" font-size="16" fill="#146C67" font-weight="700" data-box="24,404,372,102">OUTPUT</text>
+<text x="38" y="453.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="24,404,372,102">Client deliverable</text>
+<text x="38" y="475.6" font-size="16" fill="#4F5660" data-box="24,404,372,102">structured findings &amp; decision support</text>
+<text x="24" y="538" font-size="16" fill="#4F5660">Conceptual workflow: sensitive client data</text>
+<text x="24" y="559" font-size="16" fill="#4F5660">stays offline on local hardware.</text>
+</g></svg>

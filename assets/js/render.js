@@ -87,10 +87,17 @@
 
   // <picture> that swaps in the dark scheme and, for figures, the narrow layout
   // on phones. Homepage cards use the compact card layout at every width.
+  // Raster screenshots (e.g. .png) render directly without SVG variant suffixes.
   function picture(entry, alt, mode) {
     const sizes = entry.sizes || {};
     const layout = mode === "card" && sizes.card ? "card" : "wide";
     const main = sizes[layout];
+    const loading = entry.eager ? "" : ' loading="lazy"';
+    if (!/\.svg$/i.test(String(entry.src || ""))) {
+      const src = url(entry.src);
+      if (!src || !main) return "";
+      return `<picture><img class="screenshot-img" src="${src}" alt="${esc(alt)}" width="${main[0]}" height="${main[1]}"${loading} decoding="async"></picture>`;
+    }
     const base = variant(entry.src, layout, false);
     if (!base || !main) return "";
     // media: comma-separated viewport queries, or "" for any viewport.
@@ -104,7 +111,6 @@
     const narrow = /^\d+(\.\d+)?rem$/.test(entry.narrowMax || "") ? `(max-width: ${entry.narrowMax})` : NARROW;
     const sources = layout === "wide" && sizes.narrow ? [source("narrow", true, narrow), source("narrow", false, narrow)] : [];
     sources.push(source(layout, true, ""));
-    const loading = entry.eager ? "" : ' loading="lazy"';
     return `<picture>${sources.join("")}<img src="${base}" alt="${esc(alt)}" width="${main[0]}" height="${main[1]}"${loading} decoding="async"></picture>`;
   }
 

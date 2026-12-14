@@ -167,21 +167,21 @@ def tile_filters():
     t = Tile()
     t.frame("EXAMINING EVIDENCE", ["Change the filters.", "Do the facts change?"],
             ["Filters change what you look at, not", "what is true about the data. Validation", "runs on the whole file first."])
-    for x, scope, dates, events in [(28, "All modules", "Sep 1–28", "5,735"), (228, "Catalog only", "Sep 7–13", "480")]:
-        box = (x, 146, 184, 190)
-        t.raw(f'<rect x="{x}" y="146" width="184" height="190" rx="14" fill="{{boxFill}}" stroke="{{line}}" stroke-width="2"/>')
+    for x, scope, dates, events in [(24, "All modules", "Sep 1–28", "5,735"), (236, "Catalog only", "Sep 7–13", "480")]:
+        box = (x, 146, 180, 190)
+        t.raw(f'<rect x="{x}" y="146" width="180" height="190" rx="14" fill="{{boxFill}}" stroke="{{line}}" stroke-width="2"/>')
         t.raw(f'<path d="M{x+14} 160 h12 l-4 6 v8 l-4 3 v-11 z" fill="{{accent}}"/>')
         t.text(x + 34, 172, scope, TILE_MIN, "text", 800, box=box)
         t.text(x + 14, 194, dates, TILE_MIN, "muted", 400, box=box)
         t.text(x + 14, 232, events, 26, "accent", 800, box=box)
         t.text(x + 14, 254, "events in view", TILE_MIN, "muted", 400, box=box)
-        inner = (x + 8, 266, 168, 62)
-        t.raw(f'<rect x="{x+8}" y="266" width="168" height="62" rx="10" fill="{{warnFill}}"/>')
+        inner = (x + 8, 266, 164, 62)
+        t.raw(f'<rect x="{x+8}" y="266" width="164" height="62" rx="10" fill="{{warnFill}}"/>')
         t.text(x + 14, 296, "31", 26, "warn", 800, box=inner)
-        t.text(x + 50, 296, "rows", TILE_MIN, "text", 700, box=inner)
+        t.text(x + 56, 296, "rows", TILE_MIN, "text", 700, box=inner)
         t.text(x + 14, 318, "not counted", TILE_MIN, "text", 700, box=inner)
-        t.raw(check(x + 140, 296, "ok", 1.0))
-    t.raw('<path d="M212 241 L224 241" stroke="{line}" stroke-width="2" marker-end="url(#ah)"/>')
+        t.raw(check(x + 138, 296, "ok", 1.0))
+    t.raw('<path d="M206 241 L230 241" stroke="{line}" stroke-width="2" marker-end="url(#ah)"/>')
     badge(t, 70, 300, "Same 31, any filter", "ok", y=352)
     return t
 
@@ -751,7 +751,6 @@ MARKETING = {
     "tile-uncertainty": (lambda layout: tile_uncertainty(), ("wide",), "A late shipment has three possible causes; each has a test that would decide it."),
     "tile-opacity": (lambda layout: tile_opacity(), ("wide",), "Headless tests feed the dashboard a file with known answers and check the numbers it displays."),
     "ba-data": (ba_data, ("wide", "narrow"), "Before: an inventory export with a blank ID, an impossible date and ambiguous categories. After: clean records plus a review queue with reasons."),
-    "ba-usage": (ba_usage, ("wide", "narrow"), "Before: thousands of raw event rows. After: users in scope, sessions, full-funnel sessions and a daily activity chart."),
     "hero-decision": (hero_decision, ("wide", "narrow"), "Plan A opens one container and ships 112 of 309 units; Plan B opens both and ships 130. The preferred plan depends on the shortage cost."),
     "thinking-lenses": (thinking_lenses, ("wide", "narrow"), "One problem, how much demand is there, seen through business context, mathematics and philosophy: committed demand is 2 units."),
     "ba-orders": (ba_orders, ("wide", "narrow"), "Before: a report adds quote, order and shipment into one wrong total. After: one order with demand 2, shipped 1, owed 1."),

@@ -1165,4 +1165,6 @@ h1 .ph { font-size: 0.5em; vertical-align: middle; }
 .llab__option { padding: 0.9rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
 .llab__option h4 { margin: 0 0 0.4rem; font-size: 0.98rem; }
 .llab__option p { margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--muted); }
+.screenshot-img { display: block; width: 100%; height: auto; border-top: 1px solid var(--border); background: #ffffff; }
+
 
