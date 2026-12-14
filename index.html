@@ -31,7 +31,7 @@
     <section class="hero hero--story wrap" aria-labelledby="intro-title">
       <p class="eyebrow">Analytics · Decision-support systems · Operations</p>
       <h1 id="intro-title">I design analytics and planning tools that lay out the trade-offs, so the people accountable can make the call.</h1>
-      <p class="hero__lede">I work across data analytics, B2B systems analysis and operations modeling—currently as an independent data analytics contractor, after designing supply planning, data-migration and usage-analytics capabilities on an industrial B2B platform. Across every project, the tools surface the facts, constraints and options; people make the call. The case studies below are simplified, independent versions of problems related to that work, built with fictional data.</p>
+      <p class="hero__lede">I work across data analytics, B2B systems analysis and operations modeling—currently as an independent analytics contractor after building supply planning, data-migration and usage-analytics capabilities on an industrial B2B platform. Every system surfaces the facts, constraints and options; people decide.</p>
       <div class="actions hero__actions"><a class="btn btn--primary" href="#projects">See the work</a><a class="btn" href="mailto:hyang26@alumni.wfu.edu">Email</a><a class="btn" href="https://github.com/h-yang-26">GitHub</a></div>
       <nav class="start-here" aria-label="Start here"><p class="start-here__label">Start here</p><ol><li><a href="#decision"><b>Set the assumption</b><span>Change what a shortage costs and watch the better plan change.</span></a></li><li><a href="#experience"><b>Match a résumé line</b><span>Each part of my work links to a public, fictional version of it.</span></a></li><li><a href="./how-these-were-built/"><b>See who did what</b><span>How AI tools built these under my direction, and how I checked them.</span></a></li></ol></nav>
       <figure class="showcase" id="decision" data-decision-lab>
@@ -47,9 +47,13 @@
         <h2 id="experience-title">Where these problems come from</h2>
         <div class="experience-roles"><article class="experience-entry" id="role-ct-cantina">
       <p class="experience-role"><strong>Independent Data Analytics Contractor</strong> · CT Cantina &amp; Taqueria · Remote · November 2026 – Present</p>
-      <p class="section__lede">Sole analyst running end-to-end analytics on multi-year point-of-sale data for a multi-location restaurant group—covering data normalization, revenue, sentiment and weather analysis, forensics, forecasting models and client deliverables—supported by a locally hosted, sandboxed LLM workflow so sensitive client data stays offline.</p>
+      <p class="section__lede">Sole analyst delivering end-to-end POS analytics, forensics and forecasting for a multi-location restaurant group using an offline, sandboxed local LLM workflow.</p>
 
-
+      <div class="experience-visual"><figure class="technical-figure">
+        <p class="figure-title">Offline local-AI analytics and forecasting pipeline</p>
+        <picture><source media="(prefers-color-scheme: dark) and (max-width: 39.99rem)" srcset="./assets/visuals/offline-analytics-pipeline-narrow-dark.svg" width="420" height="578"><source media="(max-width: 39.99rem)" srcset="./assets/visuals/offline-analytics-pipeline-narrow.svg" width="420" height="578"><source media="(prefers-color-scheme: dark)" srcset="./assets/visuals/offline-analytics-pipeline-dark.svg" width="760" height="300"><img src="./assets/visuals/offline-analytics-pipeline.svg" alt="Conceptual four-stage offline analytics workflow: multi-source inputs (POS sales, weather records and customer reviews) flow into analytics processing (normalization, revenue, trends and forensics), then a sandboxed local LLM for offline security and forecast models, producing structured client deliverables." width="760" height="300" loading="lazy" decoding="async"></picture>
+        <figcaption><span class="figure-label">WORKFLOW OVERVIEW</span> Conceptual scope of the offline analytics and local-LLM workflow; no client data, metrics or proprietary configuration shown.</figcaption>
+      </figure></div>
     </article><article class="experience-entry" id="role-heli-america">
       <p class="experience-role"><strong>IT Business Analyst Intern</strong> · Heli America Inc. · Atlanta, GA (On-Site) · August 2026 – November 2026</p>
       <p class="section__lede">Worked with a software lead in a two-person team on an industrial B2B platform used by staff and dealers. Translated business processes into requirements, coordinated data-quality reviews, directed AI-assisted implementation work and checked results against operational needs.</p>
@@ -57,7 +61,7 @@
 
     </article><article class="experience-entry" id="role-cfo-consulting">
       <p class="experience-role"><strong>System Administrator Intern</strong> · CFO Consulting Partners · New York, NY (Remote) · May 2025 – August 2026</p>
-      <p class="section__lede">Managed Microsoft 365 administration (Admin Center, SharePoint, Teams), security controls (2FA, phishing and scam defense) and time-critical IT support for senior consultants and managing directors. Supervised the Microsoft Copilot rollout with prompt templates and staff training.</p>
+      <p class="section__lede">Managed Microsoft 365 operations, workplace security and time-critical IT support for senior consultants and managing directors, and supervised the firm’s Microsoft Copilot rollout.</p>
 
       <div class="experience-visual"><figure class="technical-figure">
         <p class="figure-title">Microsoft 365 administration, security and Copilot rollout</p>
@@ -72,8 +76,8 @@
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <p class="eyebrow">Selected case studies</p>
-        <h2 id="projects-title">From demand signal to restocking decision.</h2>
-        <p class="section__lede">Four simplified, independent case studies, read as the stages of one planning system: what counts as demand, which inputs can be trusted, what each plan trades away and whether people use the tool. Each says what the system does and what a person decides. All use fictional data or a hypothetical scenario and come with code you can run on a laptop.</p>
+        <h2 id="projects-title">From raw records to defensible decisions.</h2>
+        <p class="section__lede">Four runnable projects read as stages of one planning pipeline—demand definition, data cleanup, shipping trade-offs and adoption analytics—followed by an interactive Evidence Ledger browser demo. Each shows what the system computes and what a person decides.</p>
         <ul class="cards"><li>
       <article class="card card--work" aria-labelledby="card-b2b-sales-systems-case-study">
         <div class="card__visual"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/visuals/b2b-quantities-card-dark.svg" width="440" height="260"><img src="./assets/visuals/b2b-quantities-card.svg" alt="" width="440" height="260" loading="lazy" decoding="async"></picture></div>
@@ -142,7 +146,7 @@
         <div class="card__body">
           <p class="card__kicker"><span class="card__badge">Private repo · Browser demo</span> Provenance</p>
           <h3 id="card-evidence-ledger-demo">Auditable Evidence Ledger: Separating Raw Feeds from Decisions</h3>
-          <p class="card__outcome">Skips unchanged rows, preserves vanished records and holds conflicting updates for a dry-run human ruling.</p>
+          <p class="card__outcome">Interactive 3-month simulator: skip unchanged rows, flag conflicts and dry-run Adopt vs. Reject rulings.</p>
           <dl class="card__split"><div><dt>The system</dt><dd>Keeps raw source rows immutable, tracks monthly changes and previews conflict rulings.</dd></div><div class="card__split-person"><dt>A person</dt><dd>A reviewer dry-runs and commits every conflict ruling.</dd></div></dl>
           <div class="actions">
             <a class="btn btn--primary" href="./projects/evidence-ledger-demo/">Try the interactive demo<span class="visually-hidden">: Evidence Ledger: Provenance &amp; Conflict Review Demo</span></a>

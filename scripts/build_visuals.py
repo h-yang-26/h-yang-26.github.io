@@ -552,24 +552,44 @@ def ledger_architecture(layout):
     return f
 
 
+def offline_analytics_pipeline(layout):
+    if layout == "wide":
+        f = Fig(760, 300, layout)
+        f.box(24, 48, 166, 184, "Multi-source", ["POS sales data", "weather records", "customer reviews"], "neutral", eyebrow="INPUTS", title_size=17)
+        f.arrow([(190, 140), (208, 140)])
+        f.box(212, 48, 162, 184, "Analytics", ["normalization", "revenue & trends", "forensics"], "accent", eyebrow="PROCESSING", title_size=17)
+        f.arrow([(374, 140), (392, 140)], "warn")
+        f.box(396, 48, 172, 184, "Local LLM", ["sandboxed setup", "offline security", "forecast models"], "warn", eyebrow="OFFLINE AI", title_size=17)
+        f.arrow([(568, 140), (586, 140)], "ok")
+        f.box(590, 48, 146, 184, "Deliverable", ["client report", "& actionable", "findings"], "ok", eyebrow="OUTPUT", title_size=17)
+        note(f, 24, 278, ["Conceptual end-to-end workflow: sensitive client data stays offline on local hardware."])
+        return f
+    f = Fig(420, 578, layout)
+    f.box(24, 20, 372, 102, "Multi-source data", ["POS sales, weather & customer reviews"], "neutral", eyebrow="INPUTS", title_size=17)
+    f.arrow([(210, 122), (210, 144)])
+    f.box(24, 148, 372, 102, "Analytics & forensics", ["normalization, revenue & trend analysis"], "accent", eyebrow="PROCESSING", title_size=17)
+    f.arrow([(210, 250), (210, 272)], "warn")
+    f.box(24, 276, 372, 102, "Sandboxed local LLM", ["offline data security & forecast models"], "warn", eyebrow="OFFLINE AI", title_size=17)
+    f.arrow([(210, 378), (210, 400)], "ok")
+    f.box(24, 404, 372, 102, "Client deliverable", ["structured findings & decision support"], "ok", eyebrow="OUTPUT", title_size=17)
+    note(f, 24, 538, ["Conceptual workflow: sensitive client data", "stays offline on local hardware."])
+    return f
+
+
 def ledger_outcomes(layout):
     outcomes = LEDGER["outcomes"]
     total = LEDGER["total"]
     if layout == "card":
         f = Fig(440, 260, layout)
-        scale = 392 / total
-        x = 24
-        for _, n, colour, _, _ in outcomes:
-            w = n * scale
-            f.rect(x, 24, w, 52, colour, rx=3)
-            f.text(x + w / 2, 57, str(n), 19, "onMark", 700, "middle")
-            x += w
-        f.text(24, 112, "Month 2 delivery (5 fictional units)", 17, "muted", 700)
-        y = 132
-        for label, n, colour, _, _ in outcomes:
-            f.rect(24, y + 4, 14, 14, colour, rx=3)
-            f.text(46, y + 17, f"{label}: {n}", 17, "text")
-            y += 30
+        f.text(24, 36, "OPEN CONFLICT · GEN-103 COUNTY", 17, "warn", 700)
+        f.box(24, 52, 180, 92, "Alder County", ["APR-2026 · row 3"], "neutral", eyebrow="VERIFIED", pad=12, title_size=18, sub_size=17)
+        f.text(220, 104, "≠", 22, "warn", 700, "middle")
+        f.box(236, 52, 180, 92, "Cedar County", ["MAY-2026 · row 3"], "warn", eyebrow="INCOMING", pad=12, title_size=18, sub_size=17)
+        f.text(24, 174, "Dry-run before commit", 17, "muted", 700)
+        f.rect(24, 190, 188, 46, "ok", rx=8)
+        f.text(118, 219, "Adopt incoming", 17, "onMark", 700, "middle")
+        f.rect(228, 190, 188, 46, "boxFill", "line", rx=8)
+        f.text(322, 219, "Reject claim", 17, "text", 700, "middle")
         return f
     wide = layout == "wide"
     W = 760 if wide else 420
@@ -613,6 +633,7 @@ FIGURES = {
     "b2b-quantities": (b2b_quantities, ("wide", "narrow", "card"), "Quoted, ordered and shipped units for one fictional order"),
     "thinking-cycle": (thinking_cycle, ("wide", "narrow"), "Six reusable reasoning operations"),
     "m365-ecosystem": (m365_ecosystem, ("wide", "narrow"), "Conceptual overview of Microsoft 365 administration, security and Copilot rollout"),
+    "offline-analytics-pipeline": (offline_analytics_pipeline, ("wide", "narrow"), "Conceptual overview of offline local-AI POS analytics and forecasting workflow"),
     "ledger-architecture": (ledger_architecture, ("wide", "narrow"), "Three-layer provenance-first evidence ledger with incremental loading and conflict review"),
     "ledger-outcomes": (ledger_outcomes, ("wide", "narrow", "card"), "Month 2 incremental delivery outcomes across five fictional units"),
     **MARKETING,

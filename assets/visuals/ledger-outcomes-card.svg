@@ -4,21 +4,19 @@
 </defs>
 <rect width="440" height="260" fill="#FFFFFF"/>
 <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
-<rect x="24" y="24" width="156.8" height="52" rx="3" fill="#146C67"/>
-<text x="102.4" y="57" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
-<rect x="180.8" y="24" width="78.4" height="52" rx="3" fill="#1C5785"/>
-<text x="220" y="57" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
-<rect x="259.2" y="24" width="78.4" height="52" rx="3" fill="#4F5660"/>
-<text x="298.4" y="57" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
-<rect x="337.6" y="24" width="78.4" height="52" rx="3" fill="#8A5A0C"/>
-<text x="376.8" y="57" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
-<text x="24" y="112" font-size="17" fill="#4F5660" font-weight="700">Month 2 delivery (5 fictional units)</text>
-<rect x="24" y="136" width="14" height="14" rx="3" fill="#146C67"/>
-<text x="46" y="149" font-size="17" fill="#1A1D21">Unchanged (hash skip): 2</text>
-<rect x="24" y="166" width="14" height="14" rx="3" fill="#1C5785"/>
-<text x="46" y="179" font-size="17" fill="#1A1D21">Clean progression: 1</text>
-<rect x="24" y="196" width="14" height="14" rx="3" fill="#4F5660"/>
-<text x="46" y="209" font-size="17" fill="#1A1D21">Vanished from feed: 1</text>
-<rect x="24" y="226" width="14" height="14" rx="3" fill="#8A5A0C"/>
-<text x="46" y="239" font-size="17" fill="#1A1D21">Sensitive conflict: 1</text>
+<text x="24" y="36" font-size="17" fill="#8A5A0C" font-weight="700">OPEN CONFLICT · GEN-103 COUNTY</text>
+<rect x="24" y="52" width="180" height="92" rx="10" fill="#F4F6F8" stroke="#7D8691" stroke-width="1.5"/>
+<text x="36" y="78.4" font-size="17" fill="#4F5660" font-weight="700" data-box="24,52,180,92">VERIFIED</text>
+<text x="36" y="101.4" font-size="18" fill="#1A1D21" font-weight="700" data-box="24,52,180,92">Alder County</text>
+<text x="36" y="124.4" font-size="17" fill="#4F5660" data-box="24,52,180,92">APR-2026 · row 3</text>
+<text x="220" y="104" font-size="22" fill="#8A5A0C" font-weight="700" text-anchor="middle">≠</text>
+<rect x="236" y="52" width="180" height="92" rx="10" fill="#FBF1DE" stroke="#8A5A0C" stroke-width="1.5"/>
+<text x="248" y="78.4" font-size="17" fill="#8A5A0C" font-weight="700" data-box="236,52,180,92">INCOMING</text>
+<text x="248" y="101.4" font-size="18" fill="#1A1D21" font-weight="700" data-box="236,52,180,92">Cedar County</text>
+<text x="248" y="124.4" font-size="17" fill="#4F5660" data-box="236,52,180,92">MAY-2026 · row 3</text>
+<text x="24" y="174" font-size="17" fill="#4F5660" font-weight="700">Dry-run before commit</text>
+<rect x="24" y="190" width="188" height="46" rx="8" fill="#146C67"/>
+<text x="118" y="219" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">Adopt incoming</text>
+<rect x="228" y="190" width="188" height="46" rx="8" fill="#F4F6F8" stroke="#7D8691" stroke-width="1.5"/>
+<text x="322" y="219" font-size="17" fill="#1A1D21" font-weight="700" text-anchor="middle">Reject claim</text>
 </g></svg>
