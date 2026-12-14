@@ -512,6 +512,96 @@ def m365_ecosystem(layout):
     return f
 
 
+# ---------------------------------------------------------------- Evidence Ledger demo (fictional)
+LEDGER = {
+    "total": 5,
+    "outcomes": [
+        ("Unchanged (hash skip)", 2, "ok", "skipped without rewriting", "skipped"),
+        ("Clean progression", 1, "accent", "auto-applied with citation", "auto-applied"),
+        ("Vanished from feed", 1, "muted", "marked absent, history kept", "marked absent"),
+        ("Sensitive conflict", 1, "warn", "held in open review queue", "held for review"),
+    ],
+}
+
+
+def ledger_architecture(layout):
+    if layout == "wide":
+        f = Fig(760, 344, layout)
+        f.box(24, 72, 204, 178, "Raw observations", ["monthly source rows", "delivery ID & hash", "never overwritten"], "neutral", eyebrow="LAYER 1 · RAW", title_size=17)
+        f.box(260, 62, 226, 198, "Resolution engine", ["skip unchanged hashes", "apply clean advances", "flag vanished units", "hold conflicts"], "accent", eyebrow="INCREMENTAL LOAD", title_size=17)
+        f.box(522, 24, 214, 118, "Verified entities", ["current state with", "source citations"], "ok", eyebrow="LAYER 2 · STATE", title_size=17)
+        f.box(522, 174, 214, 126, "Review & audit", ["dry-run adopt / reject", "human ruling log"], "warn", eyebrow="LAYER 3 · RULINGS", title_size=17)
+        f.arrow([(228, 161), (256, 161)])
+        f.arrow([(486, 118), (504, 118), (504, 83), (518, 83)], "ok")
+        f.arrow([(486, 204), (504, 204), (504, 237), (518, 237)], "warn")
+        f.arrow([(629, 174), (629, 146)], "ok", dash=True)
+        note(f, 24, 330, ["Dashed: a committed ruling updates verified state while raw observations stay intact."])
+        return f
+    f = Fig(420, 646, layout)
+    f.box(24, 20, 372, 124, "Raw observations", ["monthly rows, delivery ID & hash", "stored intact; never overwritten"], "neutral", eyebrow="LAYER 1 · RAW", title_size=17)
+    f.arrow([(210, 144), (210, 168)])
+    f.box(24, 172, 372, 152, "Resolution engine", ["skip unchanged hashes", "apply clean advances", "flag vanished & hold conflicts"], "accent", eyebrow="INCREMENTAL LOAD", title_size=17)
+    f.arrow([(114, 324), (114, 360)], "ok")
+    f.arrow([(306, 324), (306, 360)], "warn")
+    f.text(122, 348, "clean", 16, "ok", 700)
+    f.text(314, 348, "conflict", 16, "warn", 700)
+    f.box(24, 364, 180, 164, ["Verified", "entities"], ["current state", "with source", "citations"], "ok", eyebrow="LAYER 2", title_size=17)
+    f.box(216, 364, 180, 164, ["Review", "& audit"], ["dry-run adopt", "or reject;", "ruling log"], "warn", eyebrow="LAYER 3", title_size=17)
+    f.arrow([(306, 528), (306, 552), (114, 552), (114, 532)], "ok", dash=True)
+    note(f, 24, 590, ["Dashed: a committed ruling updates verified", "state while raw observations stay untouched."])
+    return f
+
+
+def ledger_outcomes(layout):
+    outcomes = LEDGER["outcomes"]
+    total = LEDGER["total"]
+    if layout == "card":
+        f = Fig(440, 260, layout)
+        scale = 392 / total
+        x = 24
+        for _, n, colour, _, _ in outcomes:
+            w = n * scale
+            f.rect(x, 24, w, 52, colour, rx=3)
+            f.text(x + w / 2, 57, str(n), 19, "onMark", 700, "middle")
+            x += w
+        f.text(24, 112, "Month 2 delivery (5 fictional units)", 17, "muted", 700)
+        y = 132
+        for label, n, colour, _, _ in outcomes:
+            f.rect(24, y + 4, 14, 14, colour, rx=3)
+            f.text(46, y + 17, f"{label}: {n}", 17, "text")
+            y += 30
+        return f
+    wide = layout == "wide"
+    W = 760 if wide else 420
+    f = Fig(W, 0, layout)
+    scale = (W - 48) / total
+    x = 24
+    for _, n, colour, _, _ in outcomes:
+        w = n * scale
+        f.rect(x, 24, w, 50, colour, rx=3)
+        f.text(x + w / 2, 56, str(n), 19 if wide else 18, "onMark", 700, "middle")
+        x += w
+    y = note(f, 24, 102, ["2 + 1 + 1 + 1 = 5 tracked units: every unit gets one explicit outcome."] if wide else ["2 + 1 + 1 + 1 = 5 units: one outcome each."])
+    y += 14
+    bar_x = 236 if wide else 24
+    bar_max = 220 if wide else 140
+    unit = bar_max / max(n for _, n, _, _, _ in outcomes)
+    for label, n, colour, desc_wide, desc_narrow in outcomes:
+        if wide:
+            f.text(bar_x - 14, y + 20, label, 15, "text", 700, "end")
+            f.rect(bar_x, y + 4, n * unit, 22, colour, rx=3)
+            f.text(bar_x + n * unit + 10, y + 20, f"{n} · {desc_wide}", 15, "muted")
+            y += 40
+        else:
+            f.text(24, y + 16, label, 16, "text", 700)
+            y += 24
+            f.rect(24, y, n * unit, 20, colour, rx=3)
+            f.text(24 + n * unit + 10, y + 16, f"{n} · {desc_narrow}", 16, "muted")
+            y += 36
+    f.h = y + 14
+    return f
+
+
 FIGURES = {
     "data-quality-flow": (dq_flow, ("wide", "narrow"), "Fictional CSV rows are checked and routed to accepted records or human review"),
     "data-quality-results": (dq_results, ("wide", "narrow", "card"), "60 fictional rows: 37 accepted, 23 held for review, by reason"),
@@ -523,6 +613,8 @@ FIGURES = {
     "b2b-quantities": (b2b_quantities, ("wide", "narrow", "card"), "Quoted, ordered and shipped units for one fictional order"),
     "thinking-cycle": (thinking_cycle, ("wide", "narrow"), "Six reusable reasoning operations"),
     "m365-ecosystem": (m365_ecosystem, ("wide", "narrow"), "Conceptual overview of Microsoft 365 administration, security and Copilot rollout"),
+    "ledger-architecture": (ledger_architecture, ("wide", "narrow"), "Three-layer provenance-first evidence ledger with incremental loading and conflict review"),
+    "ledger-outcomes": (ledger_outcomes, ("wide", "narrow", "card"), "Month 2 incremental delivery outcomes across five fictional units"),
     **MARKETING,
 }
 

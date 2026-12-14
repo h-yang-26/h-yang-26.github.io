@@ -67,6 +67,19 @@
         "professionalContext": [
           "I collaborated with a software lead in a two-person team on an industrial B2B platform used by staff and dealers, contributing business context, requirements clarification, reviews and AI-assisted development direction for sales and operational workflows."
         ]
+      },
+      "evidence-ledger-demo": {
+        "ownerVerification": "This interactive browser demo is a simplified, fictional illustration of the provenance-first design built in my private Ledger repository; no private code, schemas or real data are included.",
+        "contribution": [
+          "In the separate private Ledger project, I directed a multi-agent build of an auditable evidence database (five source adapters, monthly changelog and conflict-review workflow) separating raw observations, resolved entities and review decisions, owning requirements, reviews and merges.",
+          "This public case study and its browser simulator were built specifically for the portfolio using five invented generator records so visitors can step through incremental loading and dry-run conflict review directly."
+        ],
+        "learned": [
+          "I learned that treating raw source records as immutable lets you revisit any conflict later without losing what a feed originally reported. Pairing a dry-run preview with explicit adopt or reject rulings keeps human judgment visible and prevents recurring monthly feeds from silently overwriting verified records."
+        ],
+        "professionalContext": [
+          "Built independently as a personal engineering project (Python and SQLite, private repository). Optimizing unchanged-row handling across 5,675 power-generator records (80% unchanged) cut a monthly EIA-860M load from 91.5 seconds to 33.1 seconds."
+        ]
       }
     },
     "professionalExperience": [
@@ -371,7 +384,11 @@
       "stageLabel": "Stage {n}",
       "systemLabel": "The system",
       "personLabel": "A person",
-      "decidesLabel": "Who decides"
+      "decidesLabel": "Who decides",
+      "standaloneEyebrow": "Standalone system · Private repository",
+      "standaloneTitle": "Evidence & data integrity",
+      "standaloneLede": "Outside the four-stage supply planning pipeline, this interactive browser demo illustrates the provenance-first design behind a separate private project.",
+      "privateBadge": "Private repo · Browser demo"
     },
     "experience": {
       "eyebrow": "Experience",
@@ -496,6 +513,10 @@
         {
           "id": "walkthrough",
           "label": "Walk-through"
+        },
+        {
+          "id": "demo",
+          "label": "Interactive demo"
         },
         {
           "id": "result",
@@ -1348,6 +1369,286 @@
           "linkLabel": "Full definitions, tests and run instructions on GitHub"
         }
       }
+    },
+    {
+      "slug": "evidence-ledger-demo",
+      "standalone": true,
+      "repoUrl": false,
+      "title": "Evidence Ledger: Provenance & Conflict Review Demo",
+      "focus": [
+        "Provenance modeling",
+        "Incremental changelog",
+        "Conflict review",
+        "Dry-run rulings"
+      ],
+      "card": {
+        "title": "Auditable Evidence Ledger: Separating Raw Feeds from Decisions",
+        "kicker": "Provenance",
+        "outcome": "Skips unchanged rows, preserves vanished records and holds conflicting updates for a dry-run human ruling.",
+        "system": "Keeps raw source rows immutable, tracks monthly changes and previews conflict rulings.",
+        "person": "A reviewer dry-runs and commits every conflict ruling."
+      },
+      "visuals": [
+        {
+          "kind": "diagram",
+          "title": "Three separated layers: raw observations, verified state and human rulings",
+          "src": "assets/visuals/ledger-architecture.svg",
+          "alt": "Diagram of a provenance-first evidence ledger: Layer 1 stores immutable raw observations with delivery IDs and content hashes; an incremental resolution engine skips unchanged hashes, applies clean advances, flags vanished units and holds conflicts; Layer 2 holds verified entities with source citations; Layer 3 holds the review queue and human ruling log, with a dashed line showing committed rulings updating verified state while raw observations stay intact.",
+          "caption": "Conceptual architecture illustrated by this fictional browser demo: raw observations are never overwritten, and sensitive conflicts wait for an explicit human ruling.",
+          "sizes": {
+            "wide": [
+              760,
+              344
+            ],
+            "narrow": [
+              420,
+              646
+            ]
+          }
+        },
+        {
+          "kind": "result",
+          "title": "Month 2 routes all five fictional units to one explicit outcome each",
+          "src": "assets/visuals/ledger-outcomes.svg",
+          "label": "FICTIONAL SCENARIO",
+          "alt": "Stacked bar and breakdown for five fictional power-generator units in Month 2: 2 unchanged skipped via hash match, 1 clean progression auto-applied, 1 vanished from feed marked absent, and 1 sensitive conflict held in the open review queue.",
+          "caption": "Invented 5-unit Month 2 delivery from the interactive simulator below; illustrates incremental-load mechanics without exposing private repository data.",
+          "sizes": {
+            "wide": [
+              760,
+              310
+            ],
+            "narrow": [
+              420,
+              391
+            ],
+            "card": [
+              440,
+              260
+            ]
+          }
+        }
+      ],
+      "thumbnail": "assets/visuals/ledger-outcomes.svg",
+      "story": {
+        "headline": "Keeping source records, verified state and rulings apart",
+        "lede": "An interactive browser demonstration of a provenance-first evidence ledger: load three fictional monthly feeds, watch unchanged rows skip cleanly and dry-run a conflict ruling before committing it.",
+        "facts": [
+          {
+            "label": "Repository",
+            "value": "Private repository (Ledger); this page is an independent fictional browser demo"
+          },
+          {
+            "label": "Core design",
+            "value": "Three-layer separation, incremental hash skip, dry-run conflict review"
+          },
+          {
+            "label": "Demo data",
+            "value": "5 invented generator units across 3 monthly deliveries"
+          }
+        ],
+        "banner": {
+          "src": "assets/visuals/ledger-architecture.svg",
+          "title": "Three separated layers: raw observations, verified state and human rulings",
+          "alt": "Diagram of a provenance-first evidence ledger separating immutable raw observations, verified entities and human review rulings.",
+          "caption": "Conceptual design illustrated by the interactive demo below. No private code, schemas or real records are exposed.",
+          "sizes": {
+            "wide": [
+              760,
+              344
+            ],
+            "narrow": [
+              420,
+              646
+            ]
+          }
+        },
+        "situation": [
+          "Monthly reference datasets—such as facility inventories or generator filings—rarely arrive cleanly. Most rows repeat unchanged, a few advance normally, some disappear without explanation and a handful contradict an earlier filing on a sensitive attribute like location.",
+          "Overwriting a table in place erases what the previous feed said and hides silent errors. This interactive demo models how a provenance-first ledger handles three fictional monthly deliveries while leaving every conflict ruling to a reviewer."
+        ],
+        "decisionsTitle": "Three decisions that shape it",
+        "decisions": [
+          {
+            "title": "Never overwrite raw observations.",
+            "body": "Every monthly delivery lands in an immutable raw layer with its delivery ID, source row reference and content hash. Verified entity records point back to the observations that justify them, so any later audit can inspect exactly what arrived and when.",
+            "term": "Three distinct layers: raw observations → verified entities → review rulings."
+          },
+          {
+            "title": "Skip unchanged rows and preserve vanished ones.",
+            "body": "When an incoming row’s content hash matches the last recorded observation, resolution skips it without rewriting history. When a previously tracked unit disappears from a monthly feed, it is marked absent rather than deleted so its timeline remains traceable.",
+            "term": "Incremental hash skip + explicit absent status; no silent deletes."
+          },
+          {
+            "title": "Dry-run every conflict ruling before committing it.",
+            "body": "Sensitive changes—such as a unit suddenly claiming a different county—are held in an open review queue instead of auto-overwriting verified state. A reviewer previews Adopt versus Reject first, sees how the next monthly feed will react, and only then commits an auditable ruling.",
+            "term": "Settled rulings prevent recurring feeds from re-opening resolved conflicts."
+          }
+        ],
+        "ledgerLab": {
+          "title": "Try the monthly delivery & conflict review",
+          "lede": "Step across three fictional monthly deliveries for five invented power-generator units. Load Month 2 to trigger a county conflict on `GEN-103`, preview Adopt vs. Reject in dry-run mode, commit a ruling and watch how Month 3 responds.",
+          "labels": {
+            "deliveriesLabel": "Monthly deliveries",
+            "entitiesTitle": "Layer 2 · Verified entity state",
+            "reviewTitle": "Layer 3 · Open conflict review (dry-run before commit)",
+            "auditTitle": "Layer 1 & 3 · Immutable provenance & audit trail",
+            "colId": "Unit ID",
+            "colName": "Plant",
+            "colMw": "Capacity",
+            "colCounty": "County",
+            "colStage": "Stage",
+            "colOutcome": "Delivery outcome",
+            "currentLabel": "Verified value",
+            "incomingLabel": "Incoming claim",
+            "dryRunAdopt": "Dry-run: Adopt incoming",
+            "dryRunReject": "Dry-run: Reject incoming",
+            "commit": "Commit ruling",
+            "reset": "Reset demo",
+            "resolvedLabel": "Ruling committed",
+            "pendingNote": "Open conflict: choose a dry-run preview below and commit a ruling before advancing to Month 3 (or advance unresolved to see the warning)."
+          },
+          "units": [
+            {
+              "id": "GEN-101",
+              "name": "Pine Creek Solar 1",
+              "mw": 45,
+              "county": "Alder County",
+              "stage": "Operating",
+              "aprRow": "APR-2026 · row 1",
+              "aprHash": "a14c9e"
+            },
+            {
+              "id": "GEN-102",
+              "name": "Riverbend Battery 2",
+              "mw": 60,
+              "county": "Birch County",
+              "stage": "Planned",
+              "aprRow": "APR-2026 · row 2",
+              "aprHash": "b47d21"
+            },
+            {
+              "id": "GEN-103",
+              "name": "Northridge Wind 4",
+              "mw": 80,
+              "county": "Alder County",
+              "stage": "Planned",
+              "aprRow": "APR-2026 · row 3",
+              "aprHash": "8f2a0c"
+            },
+            {
+              "id": "GEN-104",
+              "name": "Oakwood Peaker 1",
+              "mw": 35,
+              "county": "Maple County",
+              "stage": "Planned",
+              "aprRow": "APR-2026 · row 4",
+              "aprHash": "d30e55"
+            },
+            {
+              "id": "GEN-105",
+              "name": "Valley Storage 3",
+              "mw": 50,
+              "county": "Birch County",
+              "stage": "Operating",
+              "aprRow": "APR-2026 · row 5",
+              "aprHash": "e91b44"
+            }
+          ],
+          "deliveries": [
+            {
+              "id": "apr",
+              "label": "Month 1 · April",
+              "code": "APR-2026",
+              "rowsRead": 5,
+              "summary": "Baseline load: 5 fictional generator units ingested into Layer 1 raw observations and initialized in Layer 2 verified state.",
+              "counts": {
+                "new": 5,
+                "skipped": 0,
+                "advanced": 0,
+                "absent": 0,
+                "held": 0
+              }
+            },
+            {
+              "id": "may",
+              "label": "Month 2 · May",
+              "code": "MAY-2026",
+              "rowsRead": 4,
+              "summary": "Incremental load: 2 rows match prior hashes and skip cleanly; GEN-102 advances from Planned to Under Construction; GEN-104 vanishes from the file and is marked Absent; GEN-103 reports Cedar County instead of Alder County and is held for human review.",
+              "counts": {
+                "new": 0,
+                "skipped": 2,
+                "advanced": 1,
+                "absent": 1,
+                "held": 1
+              }
+            },
+            {
+              "id": "jun",
+              "label": "Month 3 · June",
+              "code": "JUN-2026",
+              "rowsRead": 4,
+              "summary": "Follow-up load: the June feed repeats Cedar County for GEN-103. Your committed Month 2 ruling determines whether June skips cleanly, honors the settled rejection, or keeps warning about an unresolved conflict.",
+              "counts": {
+                "new": 0,
+                "skipped": 3,
+                "advanced": 0,
+                "absent": 1,
+                "held": 0
+              }
+            }
+          ],
+          "conflict": {
+            "unitId": "GEN-103",
+            "field": "County",
+            "currentValue": "Alder County",
+            "currentCitation": "APR-2026 · row 3 (hash 8f2a0c)",
+            "incomingValue": "Cedar County",
+            "incomingCitation": "MAY-2026 · row 3 (hash c91e74)",
+            "juneCitation": "JUN-2026 · row 3 (hash c91e74)",
+            "options": {
+              "adopt": {
+                "title": "Dry-run preview · Adopt Cedar County",
+                "stateChange": "GEN-103 verified County changes from Alder County → Cedar County, cited to MAY-2026 · row 3.",
+                "rawNote": "Layer 1 keeps both APR-2026 · row 3 (Alder County) and MAY-2026 · row 3 (Cedar County) untouched.",
+                "juneEffect": "In Month 3 (June), repeating Cedar County matches the newly verified state and skips cleanly as Unchanged.",
+                "auditLine": "Ruling committed (ADOPT): GEN-103 County updated Alder County → Cedar County from MAY-2026 · row 3."
+              },
+              "reject": {
+                "title": "Dry-run preview · Reject Cedar County",
+                "stateChange": "GEN-103 verified County stays Alder County, cited to APR-2026 · row 3.",
+                "rawNote": "Layer 1 still preserves MAY-2026 · row 3 (Cedar County) alongside the recorded rejection so nothing is erased.",
+                "juneEffect": "In Month 3 (June), repeating Cedar County matches the settled rejection and does not re-queue the same conflict.",
+                "auditLine": "Ruling committed (REJECT): GEN-103 kept Alder County; Cedar County claim from MAY-2026 · row 3 settled."
+              }
+            }
+          },
+          "source": "All five generator units, counties, capacities and hashes are invented for this browser simulator. The demo illustrates the provenance-first concepts behind the private Ledger repository."
+        },
+        "result": {
+          "text": [
+            "Every fictional unit receives one explicit outcome per monthly load: 2 unchanged rows skip by hash, 1 advances cleanly, 1 vanished unit is marked absent without losing history, and 1 sensitive conflict waits for a dry-run human ruling before Month 3 arrives."
+          ],
+          "visuals": [
+            "assets/visuals/ledger-outcomes.svg"
+          ]
+        },
+        "next": [
+          "Extend the private Ledger trial across additional consecutive monthly deliveries to measure review load, multi-source conflict rates and long-run storage growth before adding new domains."
+        ],
+        "technical": {
+          "notes": [
+            "Three strictly separated layers keep immutable source observations, verified entity state and human review rulings independent.",
+            "Content-hash comparison lets unchanged monthly rows skip full re-resolution; in the separate private Python/SQLite project, unchanged-row optimization cut a 5,675-unit EIA-860M load from 91.5s to 33.1s (80% unchanged).",
+            "Vanished records receive an explicit absent status rather than being deleted, preserving historical provenance.",
+            "Conflict review supports dry-run previews for both Adopt and Reject before committing a ruling to the audit trail.",
+            "Settled rulings carry forward so a repeated claim in a later monthly file is handled deterministically without nagging reviewers twice."
+          ],
+          "visuals": [],
+          "linkLabel": ""
+        }
+      }
     }
   ],
   "appliedThinking": {
@@ -1795,6 +2096,17 @@
         "principleIds": [
           "graph-decomposition",
           "responsible-abstraction",
+          "opacity-management"
+        ]
+      },
+      {
+        "slug": "evidence-ledger-demo",
+        "label": "Evidence ledger — Immutable provenance and dry-run rulings",
+        "body": "The Evidence Ledger browser demo separates immutable raw observations, verified entity state and human conflict rulings across fictional monthly deliveries. It illustrates how conflicting claims are isolated for explicit dry-run review rather than silently overwriting prior evidence.",
+        "principleIds": [
+          "boundary-refinement",
+          "graph-decomposition",
+          "inference-evidence",
           "opacity-management"
         ]
       }

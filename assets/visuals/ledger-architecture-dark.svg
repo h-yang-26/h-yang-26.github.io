@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" width="760" height="344" role="img" aria-labelledby="t">
+<title id="t">Three-layer provenance-first evidence ledger with incremental loading and conflict review</title>
+<defs>
+<marker id="m-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#848D98"/></marker>
+<marker id="m-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6FCDC2"/></marker>
+<marker id="m-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E6B15C"/></marker>
+</defs>
+<rect width="760" height="344" fill="#191C1F"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<rect x="24" y="72" width="204" height="178" rx="10" fill="#22272C" stroke="#848D98" stroke-width="1.5"/>
+<text x="38" y="99.6" font-size="15" fill="#A9AEB5" font-weight="700" data-box="24,72,204,178">LAYER 1 · RAW</text>
+<text x="38" y="121.6" font-size="17" fill="#E9E7E2" font-weight="700" data-box="24,72,204,178">Raw observations</text>
+<text x="38" y="143.6" font-size="15" fill="#A9AEB5" data-box="24,72,204,178">monthly source rows</text>
+<text x="38" y="163.6" font-size="15" fill="#A9AEB5" data-box="24,72,204,178">delivery ID &amp; hash</text>
+<text x="38" y="183.6" font-size="15" fill="#A9AEB5" data-box="24,72,204,178">never overwritten</text>
+<rect x="260" y="62" width="226" height="198" rx="10" fill="#1D2A36" stroke="#8CC0EA" stroke-width="1.5"/>
+<text x="274" y="89.6" font-size="15" fill="#8CC0EA" font-weight="700" data-box="260,62,226,198">INCREMENTAL LOAD</text>
+<text x="274" y="111.6" font-size="17" fill="#E9E7E2" font-weight="700" data-box="260,62,226,198">Resolution engine</text>
+<text x="274" y="133.6" font-size="15" fill="#A9AEB5" data-box="260,62,226,198">skip unchanged hashes</text>
+<text x="274" y="153.6" font-size="15" fill="#A9AEB5" data-box="260,62,226,198">apply clean advances</text>
+<text x="274" y="173.6" font-size="15" fill="#A9AEB5" data-box="260,62,226,198">flag vanished units</text>
+<text x="274" y="193.6" font-size="15" fill="#A9AEB5" data-box="260,62,226,198">hold conflicts</text>
+<rect x="522" y="24" width="214" height="118" rx="10" fill="#16302D" stroke="#6FCDC2" stroke-width="1.5"/>
+<text x="536" y="51.6" font-size="15" fill="#6FCDC2" font-weight="700" data-box="522,24,214,118">LAYER 2 · STATE</text>
+<text x="536" y="73.6" font-size="17" fill="#E9E7E2" font-weight="700" data-box="522,24,214,118">Verified entities</text>
+<text x="536" y="95.6" font-size="15" fill="#A9AEB5" data-box="522,24,214,118">current state with</text>
+<text x="536" y="115.6" font-size="15" fill="#A9AEB5" data-box="522,24,214,118">source citations</text>
+<rect x="522" y="174" width="214" height="126" rx="10" fill="#33290F" stroke="#E6B15C" stroke-width="1.5"/>
+<text x="536" y="201.6" font-size="15" fill="#E6B15C" font-weight="700" data-box="522,174,214,126">LAYER 3 · RULINGS</text>
+<text x="536" y="223.6" font-size="17" fill="#E9E7E2" font-weight="700" data-box="522,174,214,126">Review &amp; audit</text>
+<text x="536" y="245.6" font-size="15" fill="#A9AEB5" data-box="522,174,214,126">dry-run adopt / reject</text>
+<text x="536" y="265.6" font-size="15" fill="#A9AEB5" data-box="522,174,214,126">human ruling log</text>
+<path d="M228 161 L256 161" fill="none" stroke="#848D98" stroke-width="2" marker-end="url(#m-line)"/>
+<path d="M486 118 L504 118 L504 83 L518 83" fill="none" stroke="#6FCDC2" stroke-width="2" marker-end="url(#m-ok)"/>
+<path d="M486 204 L504 204 L504 237 L518 237" fill="none" stroke="#E6B15C" stroke-width="2" marker-end="url(#m-warn)"/>
+<path d="M629 174 L629 146" fill="none" stroke="#6FCDC2" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m-ok)"/>
+<text x="24" y="330" font-size="15" fill="#A9AEB5">Dashed: a committed ruling updates verified state while raw observations stay intact.</text>
+</g></svg>

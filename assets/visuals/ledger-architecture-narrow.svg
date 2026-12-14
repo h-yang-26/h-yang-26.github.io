@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 646" width="420" height="646" role="img" aria-labelledby="t">
+<title id="t">Three-layer provenance-first evidence ledger with incremental loading and conflict review</title>
+<defs>
+<marker id="m-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7D8691"/></marker>
+<marker id="m-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#146C67"/></marker>
+<marker id="m-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A5A0C"/></marker>
+</defs>
+<rect width="420" height="646" fill="#FFFFFF"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<rect x="24" y="20" width="372" height="124" rx="10" fill="#F4F6F8" stroke="#7D8691" stroke-width="1.5"/>
+<text x="38" y="47.6" font-size="16" fill="#4F5660" font-weight="700" data-box="24,20,372,124">LAYER 1 · RAW</text>
+<text x="38" y="69.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="24,20,372,124">Raw observations</text>
+<text x="38" y="91.6" font-size="16" fill="#4F5660" data-box="24,20,372,124">monthly rows, delivery ID &amp; hash</text>
+<text x="38" y="112.6" font-size="16" fill="#4F5660" data-box="24,20,372,124">stored intact; never overwritten</text>
+<path d="M210 144 L210 168" fill="none" stroke="#7D8691" stroke-width="2" marker-end="url(#m-line)"/>
+<rect x="24" y="172" width="372" height="152" rx="10" fill="#EAF1F7" stroke="#1C5785" stroke-width="1.5"/>
+<text x="38" y="199.6" font-size="16" fill="#1C5785" font-weight="700" data-box="24,172,372,152">INCREMENTAL LOAD</text>
+<text x="38" y="221.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="24,172,372,152">Resolution engine</text>
+<text x="38" y="243.6" font-size="16" fill="#4F5660" data-box="24,172,372,152">skip unchanged hashes</text>
+<text x="38" y="264.6" font-size="16" fill="#4F5660" data-box="24,172,372,152">apply clean advances</text>
+<text x="38" y="285.6" font-size="16" fill="#4F5660" data-box="24,172,372,152">flag vanished &amp; hold conflicts</text>
+<path d="M114 324 L114 360" fill="none" stroke="#146C67" stroke-width="2" marker-end="url(#m-ok)"/>
+<path d="M306 324 L306 360" fill="none" stroke="#8A5A0C" stroke-width="2" marker-end="url(#m-warn)"/>
+<text x="122" y="348" font-size="16" fill="#146C67" font-weight="700">clean</text>
+<text x="314" y="348" font-size="16" fill="#8A5A0C" font-weight="700">conflict</text>
+<rect x="24" y="364" width="180" height="164" rx="10" fill="#E3F2F0" stroke="#146C67" stroke-width="1.5"/>
+<text x="38" y="391.6" font-size="16" fill="#146C67" font-weight="700" data-box="24,364,180,164">LAYER 2</text>
+<text x="38" y="413.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="24,364,180,164">Verified</text>
+<text x="38" y="435.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="24,364,180,164">entities</text>
+<text x="38" y="457.6" font-size="16" fill="#4F5660" data-box="24,364,180,164">current state</text>
+<text x="38" y="478.6" font-size="16" fill="#4F5660" data-box="24,364,180,164">with source</text>
+<text x="38" y="499.6" font-size="16" fill="#4F5660" data-box="24,364,180,164">citations</text>
+<rect x="216" y="364" width="180" height="164" rx="10" fill="#FBF1DE" stroke="#8A5A0C" stroke-width="1.5"/>
+<text x="230" y="391.6" font-size="16" fill="#8A5A0C" font-weight="700" data-box="216,364,180,164">LAYER 3</text>
+<text x="230" y="413.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="216,364,180,164">Review</text>
+<text x="230" y="435.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="216,364,180,164">&amp; audit</text>
+<text x="230" y="457.6" font-size="16" fill="#4F5660" data-box="216,364,180,164">dry-run adopt</text>
+<text x="230" y="478.6" font-size="16" fill="#4F5660" data-box="216,364,180,164">or reject;</text>
+<text x="230" y="499.6" font-size="16" fill="#4F5660" data-box="216,364,180,164">ruling log</text>
+<path d="M306 528 L306 552 L114 552 L114 532" fill="none" stroke="#146C67" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m-ok)"/>
+<text x="24" y="590" font-size="16" fill="#4F5660">Dashed: a committed ruling updates verified</text>
+<text x="24" y="611" font-size="16" fill="#4F5660">state while raw observations stay untouched.</text>
+</g></svg>
