@@ -100,10 +100,10 @@ The owner authorized publication of Applied Thinking on 2026-10-28 and verified 
 
 ## Deployment
 
-The site is pre-rendered static HTML/CSS/JS/SVG from the repository root (`/`), with no runtime build step required. Changes go through pull requests verified by `.github/workflows/check.yml`.
+The site is pre-rendered static HTML/CSS/JS/SVG from the repository root (`/`), with no runtime build step required. Changes go through pull requests verified by `.github/workflows/check.yml` and previewed automatically via Cloudflare Workers Builds.
 
-- **Cloudflare Workers (Static Assets):** Configured via `wrangler.jsonc` (`name: "portfolio-page"`, `assets.directory: "."`) and `.assetsignore` (excluding repo scripts, git metadata and markdown docs from public uploads). `_headers` configures security headers, CSP, asset caching, and `X-Robots-Tag: noindex, nofollow` (remove the `X-Robots-Tag` line if `site.searchIndexing` is turned on later).
-- **GitHub Pages:** Serves the same root of `main` at https://h-yang-26.github.io/.
+- **Primary live site (Cloudflare Workers · Static Assets):** https://h-yang.dev/ — configured via `wrangler.jsonc` (`name: "portfolio-page"`, `assets.directory: "."`, `previews: {}`) and `.assetsignore` (excluding repo scripts, git metadata and markdown docs from public uploads). `_headers` configures security headers, CSP, asset caching, and `X-Robots-Tag: noindex, nofollow` (remove the `X-Robots-Tag` line if `site.searchIndexing` is turned on later).
+- **GitHub Pages (legacy mirror):** Serves the same root of `main` at https://h-yang-26.github.io/ if enabled in repository settings.
 - The Python projects run locally from their own repositories; the site doesn't run Python or Streamlit.
 
 ## License
