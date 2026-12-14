@@ -37,7 +37,7 @@
           "I learned how product dimensions and container capacities change which allocations are feasible, and how shortage penalties influence whether opening another container is worthwhile. The exercise helped me distinguish a shipment-allocation decision from longer-term inventory strategy. Broader forecasting, inventory-policy and convex/nonconvex model-selection questions remain areas for further study."
         ],
         "professionalContext": [
-          "I designed and directed AI-assisted development of a forklift restock recommendation capability covering demand forecasts, live demand and shipping-container utilization. The capability was integrated into the business platform and continues to be developed."
+          "I designed and directed AI-assisted development of a replenishment recommendation engine covering demand forecasts, live demand and shipping-container utilization, structured behind a documented data contract; implementation was still in development when the internship ended."
         ]
       },
       "product-usage-analytics-demo": {
@@ -65,49 +65,86 @@
           "I learned to separate quotations, commercial commitments, stock reservations and physical shipments, and to identify which responsibility owns each fact. The scenario also prompted questions about keeping reservation updates consistent when operations happen concurrently. Transactions and concurrency control are relevant implementation topics for a future prototype; this case study remains a conceptual design."
         ],
         "professionalContext": [
-          "I collaborate with a software lead in a two-person team on an industrial B2B platform used by staff and dealers, contributing business context, requirements clarification, reviews and AI-assisted development direction for sales and operational workflows."
+          "I collaborated with a software lead in a two-person team on an industrial B2B platform used by staff and dealers, contributing business context, requirements clarification, reviews and AI-assisted development direction for sales and operational workflows."
         ]
       }
     },
-    "professionalExperience": {
-      "role": "IT Business Analyst Intern",
-      "organization": "Heli America Inc.",
-      "period": "August 2026–present",
-      "summary": "I work with a software lead on an industrial B2B business platform used by staff and dealers. My responsibilities include translating business processes into requirements, coordinating data-quality reviews, directing AI-assisted implementation work and checking results against operational needs.",
-      "workstreams": [
-        {
-          "title": "Supply planning",
-          "detail": "Designing a supply planning module that brings live demand, supply and priorities together with dealer requests, for restocking decisions made by sales and admins. Refocused it on sales reps’ dealer-level demand assessments; live with select admins and managers.",
-          "project": "b2b-sales-systems-case-study"
-        },
-        {
-          "title": "Inventory decision support",
-          "detail": "Designed and directed AI-assisted development of a replenishment recommendation capability using demand forecasting, live demand and container utilization; integrated into the platform and still under development.",
-          "project": "inventory-shipping-optimization-lab"
-        },
-        {
-          "title": "Inventory migration",
-          "detail": "Led an accuracy-focused migration of approximately 2,500 inventory records into an in-house quoting module, including five stakeholder review rounds to resolve ambiguous legacy data.",
-          "project": "synthetic-data-quality-pipeline"
-        },
-        {
-          "title": "Product analytics",
-          "detail": "Expanded live administrator reporting for adoption, retention and storage trends.",
-          "project": "product-usage-analytics-demo"
-        },
-        {
-          "title": "B2B platform development",
-          "detail": "Collaborate with the software lead on requirements and review for deployed sales and operational workflows."
+    "professionalExperience": [
+      {
+        "id": "ct-cantina",
+        "role": "Independent Data Analytics Contractor",
+        "organization": "CT Cantina & Taqueria",
+        "location": "Remote",
+        "period": "November 2026 – Present",
+        "summary": "Sole analyst running end-to-end analytics on multi-year point-of-sale data for a multi-location restaurant group—covering data normalization, revenue, sentiment and weather analysis, forensics, forecasting models and client deliverables—supported by a locally hosted, sandboxed LLM workflow so sensitive client data stays offline."
+      },
+      {
+        "id": "heli-america",
+        "role": "IT Business Analyst Intern",
+        "organization": "Heli America Inc.",
+        "location": "Atlanta, GA (On-Site)",
+        "period": "August 2026 – November 2026",
+        "summary": "Worked with a software lead in a two-person team on an industrial B2B platform used by staff and dealers. Translated business processes into requirements, coordinated data-quality reviews, directed AI-assisted implementation work and checked results against operational needs.",
+        "workstreams": [
+          {
+            "title": "Supply planning",
+            "detail": "Designed a supply planning module bringing forecasts, live demand and supply, shortages and sales patterns together with sales reps’ field inputs for restocking decisions; live with select admins and managers.",
+            "project": "b2b-sales-systems-case-study"
+          },
+          {
+            "title": "Inventory decision support",
+            "detail": "Designed and directed AI-assisted development of a replenishment recommendation engine covering demand forecasting, live demand and shipping-container utilization, structured behind a documented data contract; implementation was still in development when the internship ended.",
+            "project": "inventory-shipping-optimization-lab"
+          },
+          {
+            "title": "Inventory migration",
+            "detail": "Led an accuracy-first migration of approximately 2,500 inventory records into an in-house quoting module, coordinating five cross-functional review rounds to resolve ambiguous legacy data before launch.",
+            "project": "synthetic-data-quality-pipeline"
+          },
+          {
+            "title": "Product analytics",
+            "detail": "Expanded live privacy-safe administrator reporting for adoption by role and organization, weekly retention cohorts and storage growth.",
+            "project": "product-usage-analytics-demo"
+          },
+          {
+            "title": "B2B platform & communication",
+            "detail": "Collaborated with the software lead on requirements, GitHub branch reviews and operational workflows, and translated technical architecture into accessible presentations for non-technical teams."
+          }
+        ]
+      },
+      {
+        "id": "cfo-consulting",
+        "role": "System Administrator Intern",
+        "organization": "CFO Consulting Partners",
+        "location": "New York, NY (Remote)",
+        "period": "May 2025 – August 2026",
+        "summary": "Managed Microsoft 365 administration (Admin Center, SharePoint, Teams), security controls (2FA, phishing and scam defense) and time-critical IT support for senior consultants and managing directors. Supervised the Microsoft Copilot rollout with prompt templates and staff training.",
+        "visual": {
+          "src": "assets/visuals/m365-ecosystem.svg",
+          "label": "ECOSYSTEM OVERVIEW",
+          "title": "Microsoft 365 administration, security and Copilot rollout",
+          "alt": "Conceptual overview of the Microsoft 365 workplace ecosystem: Admin Center governance at the core; SharePoint and Teams for consultant collaboration; 2FA, phishing defense and IT support for security and reliability; and Microsoft Copilot prompt templates and staff training enabling faster workflows.",
+          "caption": "Conceptual scope map of the Microsoft 365 administration, security and Copilot rollout; not an employer network diagram or tenant configuration.",
+          "sizes": {
+            "wide": [
+              760,
+              340
+            ],
+            "narrow": [
+              420,
+              540
+            ]
+          }
         }
-      ]
-    }
+      }
+    ]
   },
   "site": {
     "summary": "Four independently developed, testable public demonstrations informed by professional work on industrial B2B systems. Each deliberately narrows a real-world problem into a fictional, reproducible example—not an export of employer code, data or architecture.",
     "hero": {
-      "eyebrow": "Supply and inventory planning · Decision support",
-      "title": "I design planning tools that lay out the trade-offs, so the people who restock can make the call.",
-      "lede": "I’m an IT business analyst intern on an industrial B2B platform used by staff and dealers, where I’m designing a supply planning module for restocking decisions made by sales and admins. The tools bring demand, supply and dealer requests together and explain the options; people decide. The case studies below are simplified, independent versions of problems related to that work, built with fictional data.",
+      "eyebrow": "Analytics · Decision-support systems · Operations",
+      "title": "I design analytics and planning tools that lay out the trade-offs, so the people accountable can make the call.",
+      "lede": "I work across data analytics, B2B systems analysis and operations modeling—currently as an independent data analytics contractor, after designing supply planning, data-migration and usage-analytics capabilities on an industrial B2B platform. Across every project, the tools surface the facts, constraints and options; people make the call. The case studies below are simplified, independent versions of problems related to that work, built with fictional data.",
       "primaryCta": {
         "label": "See the work",
         "href": "#projects"
@@ -340,7 +377,7 @@
       "eyebrow": "Experience",
       "title": "Where these problems come from",
       "resumeLabel": "Full résumé",
-      "workstreamsTitle": "What I work on",
+      "workstreamsTitle": "Selected workstreams",
       "relatedLabel": "Related case study"
     },
     "about": {
@@ -361,7 +398,7 @@
     "footer": "Professional experience and public demonstrations are distinct: real workplace responsibilities are described at a high level, while the linked examples use fictional data and independent reduced-scope implementations. Synthetic outputs do not measure employer or production performance.",
     "privacy": "This site sets no cookies and loads no analytics, tracking scripts or third-party content.",
     "headline": "Enterprise-motivated technical demonstrations",
-    "disclosure": "All data in these projects is fictional, and the results say nothing about my employer’s systems. The projects were built independently of my employer: AI tools did the implementation under my direction, and I approved the results.",
+    "disclosure": "All data in these projects is fictional, and the results say nothing about any employer’s or client’s systems. The projects were built independently: AI tools did the implementation under my direction, and I approved the results.",
     "process": {
       "_help": "The 'How these were built' page. New copy for owner approval (Phase 4). Sources: owner.projectStatements, each repo's tests, and the owner's stated workflow.",
       "route": "how-these-were-built/",
@@ -418,7 +455,7 @@
         "title": "Boundaries",
         "items": [
           "The projects live on a separate, personal GitHub account.",
-          "The AI tools were given no data, code, or proprietary documents from my job.",
+          "The AI tools were given no data, code, or proprietary documents from any employer or client.",
           "All data is fictional. Each project is a simplified, independent version of a problem related to my work, not a copy of it."
         ]
       },

@@ -48,13 +48,13 @@ After editing, run `node scripts/render_static.mjs` and the checks below.
 - `site.hero.startHere`: the three numbered "Start here" steps under the hero buttons, for a reader arriving from the résumé. Remove it to hide the strip.
 - `site.work`: besides the section copy, `stageLabel`, `systemLabel`, `personLabel` and `decidesLabel` label the pipeline cards. The order of `projects` is the pipeline order (Stage 1–4).
 - `projects[].card.system` and `projects[].card.person`: what the system does and what a person decides at that stage, shown on the homepage card; `person` is also each case study's "Who decides" fact.
-- `owner.professionalExperience.workstreams[]`: shown under Experience in the owner's own words, in this order; `project` (optional) links a workstream to the case study that is a simplified public version of a related problem. Remove `site.experience.workstreamsTitle` to hide the list.
+- `owner.professionalExperience[]`: ordered list of roles shown under Experience (supports optional `location`, `workstreams[]` linking to simplified public case studies, and `visual` for an overview diagram). Remove `site.experience.workstreamsTitle` to hide workstream lists.
 - `site.hero.decisionLab`: the interactive version of the hero figure. The browser swaps it in for the static figure (which stays as the no-script fallback). Each of the two plans has four numbers (container charge, shortage cost at 1×, units shipped, units short) and its cost at any setting is `fixed + shortage × multiplier`. Slider range, labels, lenses and the source note live here too. `check_site.py` checks the numbers against the lab's published totals; `scripts/verify_decision_lab.py` re-solves the model at every slider position (see Checks).
 - `projects[].story.walkthrough` (optional): the "Follow one order" section, rendered between Decisions and Result. `rows` are the ledger quantities, `start` is the state before step 1, and each step carries its date, owning module, text, record ids and the value of every row; "was N" and the highlight on changed rows are worked out from the previous step. All steps are in the static page; the browser shows one at a time. Steps flagged `hypothetical` get a badge. `check_site.py` checks each step's arithmetic and that committed demand never changes after the order is accepted; `scripts/verify_walkthrough.py` compares the steps with the case study's own scenario file (see Checks).
 - `appliedThinking.labels.matrix*`: the "Where each principle shows up" table at the top of the In practice section of How I Think. It adds no claims of its own: a filled mark is a principle's `projectSlugs` entry, an outlined mark is a principle in that project's entry in `caseStudyBridges`. Remove `matrixTitle` to hide it.
 - `site.storyNav`: the "On this page" row at the top of each case study. Each entry's `id` must be a section the case-study page renders; the Academic connections entry is dropped on a page that has no such section.
 - `site.howIWork`: the homepage tiles, each naming the project it links to and the principle it illustrates.
-- `site.work`, `site.experience`, `site.about`: homepage sections. Experience reuses `owner.professionalExperience` verbatim; `site.about.aiTools` lists the AI tools used.
+- `site.work`, `site.experience`, `site.about`: homepage sections. Experience renders `owner.professionalExperience[]` in order; `site.about.aiTools` lists the AI tools used.
 - `site.process`: the "How these were built" page, linked from the footer and from each case study's "My role" section.
 - `site.disclosure`: the one-line disclosure in every page's footer.
 - `projects[].card`: the homepage card's display `title` (the repository name stays the page title), kicker (the pipeline stage name, also the column heading in the How I Think matrix) and one-line outcome. The order of `projects` is the order of the cards and of the previous/next links.
@@ -99,7 +99,11 @@ The owner authorized publication of Applied Thinking on 2026-10-28 and verified 
 
 ## Deployment
 
-GitHub Pages serves the site from the root of `main` at https://h-yang-26.github.io/. Changes go through pull requests; merging to `main` publishes them within a minute or two. The Python projects run locally from their own repositories; the site doesn't run Python or Streamlit.
+The site is pre-rendered static HTML/CSS/JS/SVG from the repository root (`/`), with no runtime build step required. Changes go through pull requests verified by `.github/workflows/check.yml`.
+
+- **Cloudflare Workers (Static Assets):** Configured via `wrangler.jsonc` (`name: "portfolio-page"`, `assets.directory: "."`) and `.assetsignore` (excluding repo scripts, git metadata and markdown docs from public uploads). `_headers` configures security headers, CSP, asset caching, and `X-Robots-Tag: noindex, nofollow` (remove the `X-Robots-Tag` line if `site.searchIndexing` is turned on later).
+- **GitHub Pages:** Serves the same root of `main` at https://h-yang-26.github.io/.
+- The Python projects run locally from their own repositories; the site doesn't run Python or Streamlit.
 
 ## License
 

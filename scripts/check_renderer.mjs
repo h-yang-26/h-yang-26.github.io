@@ -253,19 +253,28 @@ async function enhanceHome(input = content) {
   delete noLabels.appliedThinking.labels.matrixTitle;
   assert.doesNotMatch((await render("applied-thinking", noLabels)).main.innerHTML, /matrix/);
 }
-// Résumé reader's path: Start here strip, workstreams linked to case studies, pipeline cards.
+// Résumé reader's path: Start here strip, multi-role experience, workstreams linked to case studies, pipeline cards.
 {
-  const h = content.site.hero, ex = content.owner.professionalExperience;
+  const h = content.site.hero;
+  const roles = Array.isArray(content.owner.professionalExperience) ? content.owner.professionalExperience : [content.owner.professionalExperience];
   const strip = home.match(/<nav class="start-here"[\s\S]*?<\/nav>/);
   assert.ok(strip && home.indexOf("start-here") < home.indexOf('id="decision"'), "Start here sits between the hero buttons and the figure");
   assert.equal((strip[0].match(/<li>/g) || []).length, h.startHere.steps.length);
   assert.match(strip[0], /href="#decision"/); assert.match(strip[0], /href="#experience"/); assert.match(strip[0], /href="\.\/how-these-were-built\/"/);
   const exp = home.slice(home.indexOf('id="experience"'), home.indexOf('id="projects"'));
-  assert.equal((exp.match(/<li class="workstream">/g) || []).length, ex.workstreams.length);
-  for (const ws of ex.workstreams) {
+  assert.equal((exp.match(/<article class="experience-entry"/g) || []).length, roles.length, "one experience entry per role");
+  for (const r of roles) {
+    assert.ok(exp.includes(r.organization.replace(/&/g, "&amp;")), `${r.organization}: shown in experience`);
+    assert.ok(exp.includes(r.summary.slice(0, 60)), `${r.organization}: summary verbatim`);
+    if (r.visual) assert.ok(exp.includes(r.visual.src.replace(/\.svg$/, "-narrow-dark.svg")), `${r.organization}: role visual uses responsive dark variant`);
+  }
+  const allWorkstreams = roles.flatMap(r => r.workstreams || []);
+  assert.equal((exp.match(/<li class="workstream">/g) || []).length, allWorkstreams.length);
+  for (const ws of allWorkstreams) {
     assert.ok(exp.includes(ws.detail.slice(0, 60)), `${ws.title}: owner wording verbatim`);
     if (ws.project) assert.ok(exp.includes(`href="./projects/${ws.project}/">`), `${ws.title}: links to ${ws.project}`);
   }
+  assert.ok(exp.indexOf("CT Cantina") < exp.indexOf("Heli America") && exp.indexOf("Heli America") < exp.indexOf("CFO Consulting"), "roles in reverse-chronological order");
   assert.ok(exp.indexOf("Supply planning") < exp.indexOf("Inventory decision support"), "supply planning leads");
   content.projects.forEach((p, i) => {
     const card = home.match(new RegExp(`<article class="card card--work" aria-labelledby="card-${p.slug}">[\\s\\S]*?</article>`))[0];
@@ -281,4 +290,4 @@ async function enhanceHome(input = content) {
   const bareHome = (await render("home", bare)).main.innerHTML;
   assert.ok(!/start-here|class="workstream"|card__stage/.test(bareHome), "each addition can be switched off from the content file");
 }
-console.log("PASS: four routes, Applied Thinking tile cards, process page, homepage order, hero and story templates, résumé path (start here, linked workstreams, pipeline stages, who decides), case-study navigation, interactive decision sheet, order walk-through, principle matrix, escaped copy, rejected active URL schemes and offline fallback.");
+console.log("PASS: four routes, Applied Thinking tile cards, process page, homepage order, hero and story templates, résumé path (start here, multi-role experience, linked workstreams, pipeline stages, who decides), case-study navigation, interactive decision sheet, order walk-through, principle matrix, escaped copy, rejected active URL schemes and offline fallback.");

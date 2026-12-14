@@ -1,0 +1,29 @@
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check generated visuals
+        run: python3 scripts/build_visuals.py --check
+      - name: Check static snapshots
+        run: node scripts/render_static.mjs --check
+      - name: Run renderer regression checks
+        run: node scripts/check_renderer.mjs
+      - name: Run release gate checks
+        run: python3 scripts/check_site.py --release

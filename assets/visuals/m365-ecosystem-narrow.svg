@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" width="420" height="540" role="img" aria-labelledby="t">
+<title id="t">Conceptual overview of Microsoft 365 administration, security and Copilot rollout</title>
+<defs>
+<marker id="m-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7D8691"/></marker>
+<marker id="m-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#146C67"/></marker>
+<marker id="m-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A5A0C"/></marker>
+</defs>
+<rect width="420" height="540" fill="#FFFFFF"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<rect x="24" y="20" width="372" height="112" rx="10" fill="#EAF1F7" stroke="#1C5785" stroke-width="1.5"/>
+<text x="38" y="48.4" font-size="16" fill="#1C5785" font-weight="700" data-box="24,20,372,112">ADMINISTRATION</text>
+<text x="38" y="71.4" font-size="18" fill="#1A1D21" font-weight="700" data-box="24,20,372,112">Microsoft 365 Core</text>
+<text x="38" y="94.4" font-size="16" fill="#4F5660" data-box="24,20,372,112">Admin Center, Entra ID &amp; Exchange</text>
+<text x="38" y="115.4" font-size="16" fill="#4F5660" data-box="24,20,372,112">tenant governance &amp; access policy</text>
+<path d="M114 132 L114 158" fill="none" stroke="#7D8691" stroke-width="2" marker-end="url(#m-line)"/>
+<path d="M306 132 L306 158" fill="none" stroke="#8A5A0C" stroke-width="2" marker-end="url(#m-warn)"/>
+<rect x="24" y="162" width="180" height="150" rx="10" fill="#F4F6F8" stroke="#7D8691" stroke-width="1.5"/>
+<text x="38" y="189.6" font-size="16" fill="#4F5660" font-weight="700" data-box="24,162,180,150">COLLABORATION</text>
+<text x="38" y="211.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="24,162,180,150">SharePoint</text>
+<text x="38" y="233.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="24,162,180,150">&amp; Teams</text>
+<text x="38" y="255.6" font-size="16" fill="#4F5660" data-box="24,162,180,150">document libraries</text>
+<text x="38" y="276.6" font-size="16" fill="#4F5660" data-box="24,162,180,150">&amp; workspaces</text>
+<rect x="216" y="162" width="180" height="150" rx="10" fill="#FBF1DE" stroke="#8A5A0C" stroke-width="1.5"/>
+<text x="230" y="189.6" font-size="16" fill="#8A5A0C" font-weight="700" data-box="216,162,180,150">SECURITY</text>
+<text x="230" y="211.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="216,162,180,150">Defense &amp;</text>
+<text x="230" y="233.6" font-size="17" fill="#1A1D21" font-weight="700" data-box="216,162,180,150">IT Support</text>
+<text x="230" y="255.6" font-size="16" fill="#4F5660" data-box="216,162,180,150">2FA &amp; phishing</text>
+<text x="230" y="276.6" font-size="16" fill="#4F5660" data-box="216,162,180,150">urgent IT support</text>
+<path d="M114 312 L114 336 L186 336 L186 356" fill="none" stroke="#146C67" stroke-width="2" marker-end="url(#m-ok)"/>
+<path d="M306 312 L306 336 L234 336 L234 356" fill="none" stroke="#146C67" stroke-width="2" marker-end="url(#m-ok)"/>
+<rect x="24" y="360" width="372" height="114" rx="10" fill="#E3F2F0" stroke="#146C67" stroke-width="1.5"/>
+<text x="38" y="388.4" font-size="16" fill="#146C67" font-weight="700" data-box="24,360,372,114">AI ENABLEMENT</text>
+<text x="38" y="411.4" font-size="18" fill="#1A1D21" font-weight="700" data-box="24,360,372,114">Microsoft Copilot</text>
+<text x="38" y="434.4" font-size="16" fill="#4F5660" data-box="24,360,372,114">rollout supervision, prompt templates</text>
+<text x="38" y="455.4" font-size="16" fill="#4F5660" data-box="24,360,372,114">&amp; hands-on staff training</text>
+<text x="24" y="504" font-size="16" fill="#4F5660">Conceptual scope of M365 governance,</text>
+<text x="24" y="525" font-size="16" fill="#4F5660">security and Copilot adoption.</text>
+</g></svg>

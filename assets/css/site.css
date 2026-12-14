@@ -1087,6 +1087,13 @@ h1 .ph { font-size: 0.5em; vertical-align: middle; }
 .workstream__link { margin-top: auto; padding-top: 0.35rem; font-size: 0.92rem; font-weight: 650; }
 @media (min-width: 44rem) { .workstreams { grid-template-columns: repeat(2, minmax(0, 1fr)); } .workstream:first-child { grid-column: 1 / -1; } }
 
+.experience-roles { max-width: 58rem !important; display: grid; gap: 2rem; margin-top: 1.35rem; }
+.experience-entry + .experience-entry { padding-top: 1.75rem; border-top: 1px solid var(--border); }
+.experience-entry > .experience-role,
+.experience-entry > .section__lede { max-width: 46rem; }
+.experience-entry > .section__lede:last-child { margin-bottom: 0; }
+.experience-visual { max-width: 48rem; margin-top: 1.15rem; }
+
 .card__stage { margin-right: 0.35rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); letter-spacing: 0.05em; }
 .card__split { display: grid; gap: 0.5rem; margin: -0.5rem 0 1.25rem; padding: 0.75rem 0.9rem; border-radius: var(--radius-sm); background: var(--surface-sunk); font-size: 0.92rem; line-height: 1.45; }
 .card__split div { display: grid; gap: 0.1rem; }
