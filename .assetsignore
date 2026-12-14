@@ -1,0 +1,10 @@
+.git/
+.github/
+.gitignore
+.nojekyll
+.assetsignore
+wrangler.jsonc
+scripts/
+README.md
+MAINTAINING.md
+assets/visuals/README.md
